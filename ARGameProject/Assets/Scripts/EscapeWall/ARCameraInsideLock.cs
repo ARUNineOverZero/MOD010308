@@ -174,13 +174,19 @@ namespace EscapeWall
             return !Physics.Raycast(from, dir.normalized, dist, blockingLayers);
         }
 
+        public void SetLockHidden()
+        {
+            if(_isLocked) return;
+            
+            _lockPosition = _localPreviousPosition;
+            SetLock(true);
+        }
+
         private void SetLock(bool locked)
         {
             _isLocked = locked;
 
-            if (_worldRoot != null)
-                SetLayerRecursive(_worldRoot, locked ? _hiddenLayer : _originalLayer);
-
+            SetLayerRecursive(_worldRoot, locked ? _hiddenLayer : _originalLayer);
 
             if (!locked)
             {

@@ -12,7 +12,6 @@ namespace EscapeWall
 
             if(interactable != null)
             {
-                //attachedRigidbody = ((Component)interactable).GetComponent<Rigidbody>();
                 GameManager.Instance.Player.PlayerHand.Drop(interactable);
                 interactable.ReturnToStart();
             }
