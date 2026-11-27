@@ -3260,8 +3260,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0fb3102062554cb44adcf5015d1ea188, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.VaccumTrigger
-  _direction: {x: 0, y: 0, z: 1}
-  _forceStrength: 10
+  _axis: 4
+  _invert: 0
+  _forceStrength: 1.5
 --- !u!43 &916667374
 Mesh:
   m_ObjectHideFlags: 0
