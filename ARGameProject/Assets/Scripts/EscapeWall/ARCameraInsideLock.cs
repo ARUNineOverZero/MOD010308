@@ -35,14 +35,15 @@ namespace EscapeWall
 
         private Vector3 _lockPosition;
         private bool _isLocked;
-        private Vector3 _previousPosition;
+        private Vector3 _localPreviousPosition;
+        private bool _isCapturing = false;
 
         private void Start()
         {
             if (arCamera == null)
                 arCamera = Camera.main;
 
-            _previousPosition = arCamera.transform.position;
+            SetPreviousPoint(arCamera.transform.position);
 
             if (_arrow != null)
                 _arrow.gameObject.SetActive(false);
@@ -57,14 +58,16 @@ namespace EscapeWall
 
         private void Update()
         {
+            if(!_isCapturing) return;
+            
             Vector3 currentPos = arCamera.transform.position;
-
+            var worldPosition = _worldRoot.transform.TransformPoint(_localPreviousPosition);
             bool sphereOverlapping = IsSphereOverlapping(currentPos, out Collider[] currentHits) && !CollidersContainARCameraInsideLockIgnore(currentHits);
-            bool wasOverlapping = IsSphereOverlapping(_previousPosition, out Collider[] previousHits) && !CollidersContainARCameraInsideLockIgnore(previousHits);
+            bool wasOverlapping = IsSphereOverlapping(worldPosition, out Collider[] previousHits) && !CollidersContainARCameraInsideLockIgnore(previousHits);
 
             if (!_isLocked && sphereOverlapping && !wasOverlapping)
             {
-                _lockPosition = _previousPosition;
+                _lockPosition = worldPosition;
                 SetLock(true);
             }
 
@@ -74,7 +77,16 @@ namespace EscapeWall
             if (_isLocked)
                 UpdateIndicators();
 
-            _previousPosition = currentPos;
+            SetPreviousPoint(currentPos);
+        }
+
+        public void StartCapture() => _isCapturing = true;
+
+        public void EndCapture() => _isCapturing = false;
+
+        private void SetPreviousPoint(Vector3 position)
+        {
+            _localPreviousPosition = _worldRoot.transform.InverseTransformPoint(position);
         }
 
         private void UpdateIndicators()

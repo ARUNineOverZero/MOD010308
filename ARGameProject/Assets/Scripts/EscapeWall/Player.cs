@@ -1,9 +1,7 @@
-using System;
 using EscapeWall.PlayerComponents;
 using EscapeWall.PlayerComponents.EWInput;
 using EscapeWall.PlayerComponents.Interaction;
 using EscapeWall.WallPlacer;
-using JetBrains.Annotations;
 using UnityEngine;
 
 namespace EscapeWall
