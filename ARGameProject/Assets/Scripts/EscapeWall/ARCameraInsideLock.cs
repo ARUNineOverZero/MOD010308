@@ -13,7 +13,7 @@ namespace EscapeWall
 
         [Header("Layers")]
         [SerializeField] private string _hiddenLayerName = "WorldHidden";
-        [SerializeField] private LayerMask _layersToIgnore; 
+        [SerializeField] private LayerMask _layersToIgnore;
 
         private int _hiddenLayer;
         private int _originalLayer;
@@ -22,8 +22,8 @@ namespace EscapeWall
         public float sphereRadius = 0.05f;
 
         [Header("Ball Screen Size")]
-        [SerializeField] private float _minScreenSize = 40f;  
-        [SerializeField] private float _maxScreenSize = 200f; 
+        [SerializeField] private float _minScreenSize = 40f;
+        [SerializeField] private float _maxScreenSize = 200f;
         [SerializeField] private float _referenceDistance = 1.5f;
         [SerializeField] private float _baseBallScale = 0.1f;
 
@@ -31,7 +31,7 @@ namespace EscapeWall
         public LayerMask blockingLayers = ~0;
 
         [Header("Arrow")]
-        [SerializeField] private float _arrowDistance = 0.4f;   
+        [SerializeField] private float _arrowDistance = 0.4f;
 
         private Vector3 _lockPosition;
         private bool _isLocked;
@@ -58,8 +58,8 @@ namespace EscapeWall
 
         private void Update()
         {
-            if(!_isCapturing) return;
-            
+            if (!_isCapturing) return;
+
             Vector3 currentPos = arCamera.transform.position;
             var worldPosition = _worldRoot.transform.TransformPoint(_localPreviousPosition);
             bool sphereOverlapping = IsSphereOverlapping(currentPos, out Collider[] currentHits) && !CollidersContainARCameraInsideLockIgnore(currentHits);
@@ -67,7 +67,7 @@ namespace EscapeWall
 
             if (!_isLocked && sphereOverlapping && !wasOverlapping)
             {
-                _lockPosition = worldPosition;
+                _lockPosition = _localPreviousPosition;
                 SetLock(true);
             }
 
@@ -92,20 +92,23 @@ namespace EscapeWall
         private void UpdateIndicators()
         {
             bool ballOnScreen = false;
+            Vector3 lockWorldPos = _worldRoot != null
+                ? _worldRoot.transform.TransformPoint(_lockPosition)
+                : _lockPosition;
 
             if (_ball != null)
             {
                 _ball.gameObject.SetActive(true);
-                _ball.position = _lockPosition;
+                _ball.position = lockWorldPos;
 
-                Vector3 screenPoint = arCamera.WorldToScreenPoint(_lockPosition);
+                Vector3 screenPoint = arCamera.WorldToScreenPoint(_ball.position);
 
                 if (screenPoint.z > 0f)
                 {
                     ballOnScreen = screenPoint.x > 0f && screenPoint.x < Screen.width
                                    && screenPoint.y > 0f && screenPoint.y < Screen.height;
 
-                    float distance = Vector3.Distance(arCamera.transform.position, _lockPosition);
+                    float distance = Vector3.Distance(arCamera.transform.position, _ball.position);
                     float t = Mathf.Clamp01(_referenceDistance / Mathf.Max(distance, 0.01f));
                     float targetScreenSize = Mathf.Lerp(_minScreenSize, _maxScreenSize, t);
 
@@ -116,7 +119,6 @@ namespace EscapeWall
                 }
                 else
                     _ball.localScale = Vector3.one * _baseBallScale;
-                
             }
 
             if (_arrow != null)
@@ -127,7 +129,7 @@ namespace EscapeWall
                 {
                     _arrow.position = arCamera.transform.position + arCamera.transform.forward * _arrowDistance;
 
-                    Vector3 lookDir = _lockPosition - _arrow.position;
+                    Vector3 lookDir = lockWorldPos - _arrow.position;
                     if (lookDir.sqrMagnitude > 0.001f)
                         _arrow.rotation = Quaternion.LookRotation(lookDir);
                 }
@@ -147,7 +149,7 @@ namespace EscapeWall
 
         private bool HasLineOfSight(Vector3 from)
         {
-            Vector3 dir = _lockPosition - from;
+            Vector3 dir = _worldRoot.transform.TransformPoint(_lockPosition) - from;
             float dist = dir.magnitude;
 
             if (dist < 0.01f)
@@ -187,7 +189,7 @@ namespace EscapeWall
 
         public void SetLockPosition(Vector3 position)
         {
-            _lockPosition = position;
+            _lockPosition = _worldRoot.transform.InverseTransformPoint(position);
             SetLock(true);
         }
 
