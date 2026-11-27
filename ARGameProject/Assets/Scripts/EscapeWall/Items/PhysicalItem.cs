@@ -10,10 +10,16 @@ namespace EscapeWall.Items
         protected InteractionState _state = InteractionState.None;
         public InteractionState State => _state;
 
+        private Vector3 _returnPosition;
+        private Transform _returnParent;
+
         protected virtual void Awake()
         {
-            if(_rigidbody == null)
+            if (_rigidbody == null)
                 _rigidbody = GetComponent<Rigidbody>();
+
+            _returnParent = transform.parent;
+            _returnPosition = transform.localPosition;
         }
 
         public void BeginInteract()
@@ -28,7 +34,7 @@ namespace EscapeWall.Items
 
         public void EndInteraction()
         {
-            if(_state == InteractionState.None || _state == InteractionState.Ended)
+            if (_state == InteractionState.None || _state == InteractionState.Ended)
                 return;
 
             _state = InteractionState.None;
@@ -53,5 +59,10 @@ namespace EscapeWall.Items
             _rigidbody.WakeUp();
         }
 
+        public void ReturnToStart()
+        {
+            transform.parent = _returnParent;
+            transform.localPosition = _returnPosition;
+        }
     }
 }

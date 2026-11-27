@@ -8,6 +8,8 @@ namespace EscapeWall.PlayerComponents.Interaction
         void BeginInteract();
         void BeginInteract(Vector3 screenPosition, float radius);
         void EndInteraction();
+
+        void ReturnToStart();
     }
 
     public enum InteractionState

@@ -65,10 +65,6 @@ namespace EscapeWall.PlayerComponents
         {
             if (_rigidbody == null || (item != null && item != _inHand)) return;
 
-            //Debug.Log($"{_rigidbody.gameObject.name} dropped!");
-
-            //_rigidbody.interpolation = RigidbodyInterpolation.None;
-
             if (_inHand != null)
                 _inHand.EndInteraction();
 
