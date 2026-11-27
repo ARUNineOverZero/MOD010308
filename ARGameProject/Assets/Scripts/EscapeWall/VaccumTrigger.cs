@@ -12,10 +12,14 @@ namespace EscapeWall
             Rigidbody rb = other.attachedRigidbody;
             if (rb == null) return;
 
-            Vector3 toObject = other.transform.position - transform.position;
+            var localPosition = transform.InverseTransformPoint(other.transform.position);
+
+            Vector3 toObject = localPosition;
             float side = Vector3.Dot(toObject, _direction.normalized);
 
-            Vector3 forceDir = side >= 0f ? _direction.normalized : -_direction.normalized;
+            var direction = transform.TransformDirection(_direction);
+
+            Vector3 forceDir = side >= 0f ? direction.normalized : -direction.normalized;
 
             rb.AddForce(forceDir * _forceStrength, ForceMode.VelocityChange);
         }
