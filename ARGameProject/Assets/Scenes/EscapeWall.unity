@@ -1199,7 +1199,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 9.95
+  m_fontSize: 19.9
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -5598,6 +5598,7 @@ GameObject:
   - component: {fileID: 1682182999}
   - component: {fileID: 1682182998}
   - component: {fileID: 1682182997}
+  - component: {fileID: 1682183000}
   m_Layer: 5
   m_Name: ResetWorldPosition
   m_TagString: Untagged
@@ -5620,10 +5621,10 @@ RectTransform:
   - {fileID: 161272190}
   m_Father: {fileID: 1115666730}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 1, y: 0}
-  m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -5, y: 5}
-  m_SizeDelta: {x: 51, y: 44.125}
+  m_AnchorMin: {x: 1, y: 0.024752475}
+  m_AnchorMax: {x: 1, y: 0.14851485}
+  m_AnchoredPosition: {x: -15, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 1, y: 0}
 --- !u!114 &1682182997
 MonoBehaviour:
@@ -5719,6 +5720,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1682182995}
   m_CullTransparentMesh: 1
+--- !u!114 &1682183000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1682182995}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86710e43de46f6f4bac7c8e50813a599, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.AspectRatioFitter
+  m_AspectMode: 2
+  m_AspectRatio: 1
 --- !u!1001 &1719672080
 PrefabInstance:
   m_ObjectHideFlags: 0

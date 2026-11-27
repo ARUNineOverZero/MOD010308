@@ -84,10 +84,10 @@ namespace EscapeWall
             if (interactable != null)
             {
                 var comp = (Component)interactable;
-                if(comp != null)
+                if (comp != null)
                 {
-                    var localPosition =  transform.InverseTransformPoint(comp.transform.position);
-                    var parent = localPosition.z < 0  ? _player1Transform : _player2Transform;
+                    var localPosition = transform.InverseTransformPoint(comp.transform.position);
+                    var parent = localPosition.z < 0 ? _player1Transform : _player2Transform;
                     comp.transform.parent = parent;
                 }
 

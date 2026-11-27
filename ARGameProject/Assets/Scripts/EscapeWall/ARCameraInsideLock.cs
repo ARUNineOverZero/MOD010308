@@ -80,9 +80,25 @@ namespace EscapeWall
             SetPreviousPoint(currentPos);
         }
 
-        public void StartCapture() => _isCapturing = true;
+        public void StartCapture()
+        {
+            _isCapturing = true;
+            //if(_isLocked)
+                //SetIndicatorsActive(true);
+        }
 
-        public void EndCapture() => _isCapturing = false;
+        public void EndCapture()
+        {
+            _isCapturing = false;
+            SetIndicatorsActive(false);
+
+        }
+
+        private void SetIndicatorsActive(bool isActive)
+        {
+            _arrow.gameObject.SetActive(isActive);
+            _ball.gameObject.SetActive(isActive);
+        }
 
         private void SetPreviousPoint(Vector3 position)
         {
