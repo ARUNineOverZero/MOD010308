@@ -1,4 +1,5 @@
 using System;
+using TMPro;
 using UnityEngine;
 
 namespace EscapeWall.PlayerComponents.Interaction
@@ -7,6 +8,30 @@ namespace EscapeWall.PlayerComponents.Interaction
     {
         private IInteractable _currentInteraction;
         public IInteractable CurrentInteraction => _currentInteraction;
+
+        private IButtonInteractable _buttonInteract;
+        public IButtonInteractable ButtonInteract => _buttonInteract;
+
+        [SerializeField] private GameObject _button;
+
+        [SerializeField] private TextMeshProUGUI _buttonText;
+
+        public void HoverInteract(IButtonInteractable buttonInteract)
+        {
+            if(buttonInteract == _buttonInteract) return;
+
+            _buttonInteract = buttonInteract;
+
+            if(_buttonInteract == null)
+                _button.SetActive(false);
+            else
+            {
+                _buttonText.text = _buttonInteract.ButtonText;
+                _button.SetActive(true);
+            }
+        }
+
+        public void InteractButtonPressed() => _buttonInteract?.Interact();
 
         public void BeginInteraction(IInteractable interactable, Vector3 screenPosition, float radius)
         {

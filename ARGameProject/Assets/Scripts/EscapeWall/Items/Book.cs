@@ -1,9 +1,10 @@
 using System.Collections;
+using EscapeWall.PlayerComponents.Interaction;
 using UnityEngine;
 
 namespace EscapeWall.Items
 {
-    public class Book : PhysicalItem
+    public class Book : PhysicalItem, IButtonInteractable
     {
         [Header("Scene Reference")]
         [SerializeField] private Transform _pagesLeft;
@@ -18,12 +19,9 @@ namespace EscapeWall.Items
 
         private bool _isOpen = false;
         private Coroutine _changeStateCoroutine;
+        public string ButtonText => "Read";
 
-        public override void BeginInteract(Vector3 screenPosition, float radius)
-        {
-            base.BeginInteract(screenPosition, radius);
-            ToggleOpen();
-        }
+        public void Interact() => ToggleOpen();
 
         public void ToggleOpen()
         {

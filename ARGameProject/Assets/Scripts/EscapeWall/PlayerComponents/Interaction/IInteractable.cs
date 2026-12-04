@@ -12,6 +12,12 @@ namespace EscapeWall.PlayerComponents.Interaction
         void ReturnToStart();
     }
 
+    public interface IButtonInteractable 
+    {
+        string ButtonText {get;}
+        void Interact();
+    }
+
     public enum InteractionState
     {
         None, 

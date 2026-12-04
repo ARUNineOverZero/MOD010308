@@ -29,6 +29,8 @@ namespace EscapeWall.PlayerComponents
                 _interactionManager = GameManager.Instance.Player.InteractionManager;
         }
 
+        public void Update() => _interactionManager.HoverInteract(GetButtonIteract(new Vector3(Screen.width * .5f, Screen.height * .5f, 0f)));
+
         private void OnEnable()
         {
             if (_inputHandler == null) return;
@@ -69,6 +71,15 @@ namespace EscapeWall.PlayerComponents
 
             interactable = null;
             return false;
+        }
+
+        private IButtonInteractable GetButtonIteract(Vector3 screenPosition)
+        {
+            var ray = _camera.ScreenPointToRay(screenPosition);
+            if (Physics.Raycast(ray, out RaycastHit hit, _interactionDistance, _layerMask))
+                return hit.transform.GetComponentInParent<IButtonInteractable>();
+
+            return null;
         }
 
         private void HandleFingerDown(PlayerInputHandler.FingerData data)
