@@ -26,7 +26,7 @@ namespace EscapeWall.Items
         {
         }
 
-        public void BeginInteract(Vector3 screenPosition, float radius)
+        public virtual void BeginInteract(Vector3 screenPosition, float radius)
         {
             _state = InteractionState.Began;
             GameManager.Instance.Player.PlayerHand.SetInHand(this, screenPosition, radius);
