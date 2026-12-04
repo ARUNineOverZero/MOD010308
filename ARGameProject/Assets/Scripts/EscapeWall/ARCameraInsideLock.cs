@@ -35,6 +35,7 @@ namespace EscapeWall
 
         private Vector3 _lockPosition;
         private bool _isLocked;
+        public bool IsLocked => _isLocked;
         private Vector3 _localPreviousPosition;
         private bool _isCapturing = false;
 
