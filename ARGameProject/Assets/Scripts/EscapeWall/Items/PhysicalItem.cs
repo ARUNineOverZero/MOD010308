@@ -22,7 +22,7 @@ namespace EscapeWall.Items
             _returnPosition = transform.localPosition;
         }
 
-        public void BeginInteract()
+        public virtual void BeginInteract()
         {
         }
 
@@ -32,7 +32,7 @@ namespace EscapeWall.Items
             GameManager.Instance.Player.PlayerHand.SetInHand(this, screenPosition, radius);
         }
 
-        public void EndInteraction()
+        public virtual void EndInteraction()
         {
             if (_state == InteractionState.None || _state == InteractionState.Ended)
                 return;

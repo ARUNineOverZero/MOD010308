@@ -1,6 +1,7 @@
 using System.Collections;
 using EscapeWall.PlayerComponents.Interaction;
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace EscapeWall.Items
 {
@@ -21,7 +22,22 @@ namespace EscapeWall.Items
         private Coroutine _changeStateCoroutine;
         public string ButtonText => "Read";
 
+        private bool _canButtonInteract = false;
+        public bool CanButtonInteract => _canButtonInteract;
+
         public void Interact() => ToggleOpen();
+
+        public override void BeginInteract(Vector3 screenPosition, float radius)
+        {
+            base.BeginInteract(screenPosition, radius);
+            _canButtonInteract = true;  
+        }
+
+        public override void EndInteraction()
+        {
+            base.EndInteraction();
+            _canButtonInteract = false;
+        }
 
         public void ToggleOpen()
         {

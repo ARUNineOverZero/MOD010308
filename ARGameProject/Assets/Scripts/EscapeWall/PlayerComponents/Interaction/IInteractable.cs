@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace EscapeWall.PlayerComponents.Interaction
 {
@@ -11,10 +12,11 @@ namespace EscapeWall.PlayerComponents.Interaction
 
         void ReturnToStart();
     }
-
     public interface IButtonInteractable 
     {
         string ButtonText {get;}
+
+        bool CanButtonInteract {get; }
         void Interact();
     }
 

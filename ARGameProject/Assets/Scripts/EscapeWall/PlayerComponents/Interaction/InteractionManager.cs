@@ -18,11 +18,12 @@ namespace EscapeWall.PlayerComponents.Interaction
 
         public void HoverInteract(IButtonInteractable buttonInteract)
         {
-            if(buttonInteract == _buttonInteract) return;
+            if (buttonInteract != null && !buttonInteract.CanButtonInteract) buttonInteract = null;
+            if (buttonInteract == _buttonInteract) return;
 
             _buttonInteract = buttonInteract;
 
-            if(_buttonInteract == null)
+            if (_buttonInteract == null)
                 _button.SetActive(false);
             else
             {
@@ -31,11 +32,17 @@ namespace EscapeWall.PlayerComponents.Interaction
             }
         }
 
+        private void RemoveButtonAndUnhookEvent()
+        {
+            _button.SetActive(false);
+
+        }
+
         public void InteractButtonPressed() => _buttonInteract?.Interact();
 
         public void BeginInteraction(IInteractable interactable, Vector3 screenPosition, float radius)
         {
-            if(interactable == null) return;
+            if (interactable == null) return;
 
             interactable.BeginInteract(screenPosition, radius);
             _currentInteraction = interactable;
@@ -43,15 +50,15 @@ namespace EscapeWall.PlayerComponents.Interaction
 
         public void EndInteraction()
         {
-            if(_currentInteraction == null || _currentInteraction.State == InteractionState.Ended) return;
-            
+            if (_currentInteraction == null || _currentInteraction.State == InteractionState.Ended) return;
+
             _currentInteraction.EndInteraction();
             _currentInteraction = null;
         }
 
         public void MoveInteraction()
         {
-            
+
         }
     }
 }
