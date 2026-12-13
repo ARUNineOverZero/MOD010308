@@ -54,12 +54,31 @@ namespace EscapeWall.Interactive
                 Open();
         }
 
-        private void StartMove()
+        private void OnDisable()
         {
             if (_moveCoroutine != null)
+            {
+                StopCoroutine(_moveCoroutine);
+                _moveCoroutine = null;
+            }
+
+            transform.localPosition = _targetPosition;
+        }
+
+        private void StartMove()
+        {
+            if (!isActiveAndEnabled)
+            {
+                transform.localPosition = _targetPosition;
                 return;
-            
-            _sound.Play();
+            }
+
+            if (_moveCoroutine != null)
+                return;
+
+            if (_sound != null)
+                _sound.Play();
+
             _moveCoroutine = StartCoroutine(MoveDoor());
         }
 

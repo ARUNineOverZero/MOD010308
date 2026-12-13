@@ -65,7 +65,16 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Hello
+  m_text: 'Close the hatch!
+
+    Do what you need to,
+
+    then close it!
+
+
+    Regards,
+
+    Dave.'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -92,12 +101,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 0.03125
+  m_fontSize: 0.020833334
   m_fontSizeBase: 0.03125
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 0.020833334
+  m_fontSizeMax: 0.03125
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
@@ -491,7 +500,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 1223
+  m_VersionIndex: 1319
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -612,7 +621,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Items.Paper
   _rigidbody: {fileID: 0}
-  _text: 
+  _text: 'Close the hatch!
+
+    Do what you need to,
+
+    then close it!
+
+
+    Regards,
+
+    Dave.'
   _inputField: {fileID: 0}
   _displayText: {fileID: 6422914980097683073}
   _editUI: {fileID: 0}
@@ -620,7 +638,13 @@ MonoBehaviour:
   _writeButtonText: Write
   _doneButtonText: Done
   _writeRotationOffset: {x: 0, y: 0, z: 0}
+  _minInspectDistance: 0.2
+  _maxInspectDistance: 0.65
+  _defaultInspectDistance: 0.35
+  _multiline: 1
+  _maxCharacters: 0
   _endWritingOnSubmit: 0
+  _caretBlinkRate: 0.5
   OnTextChanged:
     m_PersistentCalls:
       m_Calls: []

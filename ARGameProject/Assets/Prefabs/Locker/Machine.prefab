@@ -745,33 +745,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Interactive.MorseMachine
   _dotButton: {fileID: 8381577032292787874}
   _dashButton: {fileID: 2459086888975848759}
-  _combinations:
-  - ....
-  - .
-  - .-..
-  - .-..
-  - ---
-  _lights:
-  - renderer: {fileID: 7349396104836333401}
-    pointLight: {fileID: 6987233137616202055}
-  - renderer: {fileID: 5648065820346544281}
-    pointLight: {fileID: 5433622246895445639}
-  - renderer: {fileID: 1437027596588114366}
-    pointLight: {fileID: 1655274799654139808}
-  - renderer: {fileID: 6729820677295401475}
-    pointLight: {fileID: 6371695630156200989}
-  - renderer: {fileID: 6824118373105806654}
-    pointLight: {fileID: 6610665040736107296}
-  _idleColor: {r: 1, g: 0, b: 0, a: 1}
-  _idleEmissionIntensity: 0.25
-  _inProgressColor: {r: 1, g: 0.45, b: 0, a: 1}
-  _inProgressEmissionIntensity: 2
-  _completedColor: {r: 0, g: 1, b: 0, a: 1}
-  _completedEmissionIntensity: 2
+  _entries:
+  - code: ....
+    light: {fileID: 6082128325501076069}
+  - code: .
+    light: {fileID: 9221039273023245733}
+  - code: .-..
+    light: {fileID: 2478980154641915010}
+  - code: .-..
+    light: {fileID: 7850728057273358143}
+  - code: ---
+    light: {fileID: 8008068831384555522}
   OnCorrectSymbol:
     m_PersistentCalls:
       m_Calls: []
-  OnCombinationCompleted:
+  OnEntryCompleted:
     m_PersistentCalls:
       m_Calls: []
   OnIncorrectInput:
@@ -1665,16 +1653,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3908229834454635340, guid: f38290cac3dd0b34a8d19b07da94922c, type: 3}
   m_PrefabInstance: {fileID: 909492637922063346}
   m_PrefabAsset: {fileID: 0}
---- !u!108 &6610665040736107296 stripped
-Light:
-  m_CorrespondingSourceObject: {fileID: 6278834165446494418, guid: f38290cac3dd0b34a8d19b07da94922c, type: 3}
+--- !u!114 &8008068831384555522 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7186982563336987632, guid: f38290cac3dd0b34a8d19b07da94922c, type: 3}
   m_PrefabInstance: {fileID: 909492637922063346}
   m_PrefabAsset: {fileID: 0}
---- !u!23 &6824118373105806654 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 5920836294436282060, guid: f38290cac3dd0b34a8d19b07da94922c, type: 3}
-  m_PrefabInstance: {fileID: 909492637922063346}
-  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01376b91368e90a44aa1fc73c6f99abf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Interactive.IndicatorLight
 --- !u!1001 &1102864049992381647
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1757,16 +1746,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3908229834454635340, guid: f38290cac3dd0b34a8d19b07da94922c, type: 3}
   m_PrefabInstance: {fileID: 1102864049992381647}
   m_PrefabAsset: {fileID: 0}
---- !u!108 &6371695630156200989 stripped
-Light:
-  m_CorrespondingSourceObject: {fileID: 6278834165446494418, guid: f38290cac3dd0b34a8d19b07da94922c, type: 3}
+--- !u!114 &7850728057273358143 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7186982563336987632, guid: f38290cac3dd0b34a8d19b07da94922c, type: 3}
   m_PrefabInstance: {fileID: 1102864049992381647}
   m_PrefabAsset: {fileID: 0}
---- !u!23 &6729820677295401475 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 5920836294436282060, guid: f38290cac3dd0b34a8d19b07da94922c, type: 3}
-  m_PrefabInstance: {fileID: 1102864049992381647}
-  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01376b91368e90a44aa1fc73c6f99abf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Interactive.IndicatorLight
 --- !u!1001 &1811349576756601043
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1934,16 +1924,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3908229834454635340, guid: f38290cac3dd0b34a8d19b07da94922c, type: 3}
   m_PrefabInstance: {fileID: 2038719739791584853}
   m_PrefabAsset: {fileID: 0}
---- !u!108 &5433622246895445639 stripped
-Light:
-  m_CorrespondingSourceObject: {fileID: 6278834165446494418, guid: f38290cac3dd0b34a8d19b07da94922c, type: 3}
+--- !u!114 &9221039273023245733 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7186982563336987632, guid: f38290cac3dd0b34a8d19b07da94922c, type: 3}
   m_PrefabInstance: {fileID: 2038719739791584853}
   m_PrefabAsset: {fileID: 0}
---- !u!23 &5648065820346544281 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 5920836294436282060, guid: f38290cac3dd0b34a8d19b07da94922c, type: 3}
-  m_PrefabInstance: {fileID: 2038719739791584853}
-  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01376b91368e90a44aa1fc73c6f99abf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Interactive.IndicatorLight
 --- !u!1001 &4023198725956821397
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2026,16 +2017,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3908229834454635340, guid: f38290cac3dd0b34a8d19b07da94922c, type: 3}
   m_PrefabInstance: {fileID: 4023198725956821397}
   m_PrefabAsset: {fileID: 0}
---- !u!108 &6987233137616202055 stripped
-Light:
-  m_CorrespondingSourceObject: {fileID: 6278834165446494418, guid: f38290cac3dd0b34a8d19b07da94922c, type: 3}
+--- !u!114 &6082128325501076069 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7186982563336987632, guid: f38290cac3dd0b34a8d19b07da94922c, type: 3}
   m_PrefabInstance: {fileID: 4023198725956821397}
   m_PrefabAsset: {fileID: 0}
---- !u!23 &7349396104836333401 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 5920836294436282060, guid: f38290cac3dd0b34a8d19b07da94922c, type: 3}
-  m_PrefabInstance: {fileID: 4023198725956821397}
-  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01376b91368e90a44aa1fc73c6f99abf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Interactive.IndicatorLight
 --- !u!1001 &4745195047363559282
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2113,16 +2105,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f38290cac3dd0b34a8d19b07da94922c, type: 3}
---- !u!23 &1437027596588114366 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 5920836294436282060, guid: f38290cac3dd0b34a8d19b07da94922c, type: 3}
+--- !u!114 &2478980154641915010 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7186982563336987632, guid: f38290cac3dd0b34a8d19b07da94922c, type: 3}
   m_PrefabInstance: {fileID: 4745195047363559282}
   m_PrefabAsset: {fileID: 0}
---- !u!108 &1655274799654139808 stripped
-Light:
-  m_CorrespondingSourceObject: {fileID: 6278834165446494418, guid: f38290cac3dd0b34a8d19b07da94922c, type: 3}
-  m_PrefabInstance: {fileID: 4745195047363559282}
-  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01376b91368e90a44aa1fc73c6f99abf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Interactive.IndicatorLight
 --- !u!4 &8639737601521921086 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3908229834454635340, guid: f38290cac3dd0b34a8d19b07da94922c, type: 3}

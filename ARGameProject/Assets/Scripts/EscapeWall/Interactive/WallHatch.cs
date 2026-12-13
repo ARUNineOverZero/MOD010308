@@ -18,6 +18,9 @@ namespace EscapeWall.Interactive
         private float _currentPosition;
         private Coroutine _openCloseCoroutine;
 
+        public bool IsOpen => _isOpen;
+        public bool IsFullyClosed => !_isOpen && Mathf.Approximately(_currentPosition, 0f);
+
         [Header("Events")]
         public UnityEvent OnOpen;
         public UnityEvent OnClose;
