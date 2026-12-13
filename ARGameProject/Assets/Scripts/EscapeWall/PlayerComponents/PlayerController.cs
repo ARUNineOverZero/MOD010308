@@ -130,8 +130,10 @@ namespace EscapeWall.PlayerComponents
                     {
                         _playerHand.UpdateScreenPosition(data.position, data.radius);
                     }
-                    else if (TryIteract(data.position, out IInteractable interactable))
-                        _interactionManager.MoveInteraction();
+                    else if (_interactionManager.CurrentInteraction != null)
+                    {
+                        _interactionManager.MoveInteraction(data.position, data.radius);
+                    }
                     break;
                 default:
                     break;

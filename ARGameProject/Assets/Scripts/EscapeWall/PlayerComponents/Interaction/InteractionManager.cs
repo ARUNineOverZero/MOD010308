@@ -65,5 +65,12 @@ namespace EscapeWall.PlayerComponents.Interaction
         {
 
         }
+
+        public void MoveInteraction(Vector3 screenPosition, float radius)
+        {
+            if (_currentInteraction == null || _currentInteraction.State == InteractionState.Ended) return;
+
+            _currentInteraction.MoveInteract(screenPosition, radius);
+        }
     }
 }

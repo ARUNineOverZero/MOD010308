@@ -32,6 +32,10 @@ namespace EscapeWall.Items
             GameManager.Instance.Player.PlayerHand.SetInHand(this, screenPosition, radius);
         }
 
+        public virtual void MoveInteract(Vector3 screenPosition, float radius)
+        {
+        }
+
         public virtual void EndInteraction()
         {
             if (_state == InteractionState.None || _state == InteractionState.Ended)
@@ -59,7 +63,7 @@ namespace EscapeWall.Items
             _rigidbody.WakeUp();
         }
 
-        public void ReturnToStart()
+        public virtual void ReturnToStart()
         {
             transform.parent = _returnParent;
             transform.localPosition = _returnPosition;
