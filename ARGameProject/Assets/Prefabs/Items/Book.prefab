@@ -221,6 +221,9 @@ MonoBehaviour:
   _previousPageButton: {fileID: 1738076837432793283}
   _nextPageButton: {fileID: 8381263433520013578}
   _openRotationOffset: {x: 0, y: 180, z: 0}
+  _minInspectDistance: 0.1
+  _maxInspectDistance: 0.7
+  _defaultInspectDistance: 0.4
   _openSpeed: 1
   _openAngle: 90
 --- !u!1 &740915640959579026
@@ -1615,8 +1618,8 @@ Transform:
   m_GameObject: {fileID: 3539223776610667382}
   serializedVersion: 2
   m_LocalRotation: {x: 0.70710677, y: -0, z: -0, w: 0.7071069}
-  m_LocalPosition: {x: 0, y: 0, z: -0.1171875}
-  m_LocalScale: {x: 0.9, y: 0.9, z: 0.9}
+  m_LocalPosition: {x: 0, y: 0, z: -0.087890625}
+  m_LocalScale: {x: 0.67499995, y: 0.67499995, z: 0.67499995}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5786653561179625085}

@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using EscapeWall.Items;
 using EscapeWall.PlayerComponents.Interaction;
 using UnityEngine;
 using UnityEngine.Animations;
@@ -10,17 +12,50 @@ namespace EscapeWall
         [SerializeField] private bool _invert = false;
         [SerializeField] private float _forceStrength = 1f;
 
+        private readonly Dictionary<Rigidbody, int> _activeBodies = new();
         private Vector3 _lastForceDirection;
+
+        private void OnDisable()
+        {
+            _activeBodies.Clear();
+        }
 
         private void OnTriggerEnter(Collider other)
         {
             Rigidbody rb = other.attachedRigidbody;
             if (rb == null) return;
 
-            if (other.TryGetComponent(out IInteractable interactable))
-                GameManager.Instance.Player.PlayerHand.Drop(interactable);
+            if (_activeBodies.TryGetValue(rb, out int count))
+            {
+                _activeBodies[rb] = count + 1;
+                return;
+            }
 
-            Vector3 localPos = transform.InverseTransformPoint(other.transform.position);
+            IInteractable interactable = other.GetComponentInParent<IInteractable>();
+
+            if (interactable is Book book && book.IsOpen)
+                return;
+
+            var hand = GameManager.Instance != null && GameManager.Instance.Player != null
+                ? GameManager.Instance.Player.PlayerHand
+                : null;
+
+            if (hand != null && hand.IsHoldLocked && hand.InHand == interactable)
+                return;
+
+            _activeBodies[rb] = 1;
+
+            if (interactable != null && hand != null)
+            {
+                hand.Drop(interactable);
+                if (GameManager.Instance.Player.InteractionManager != null
+                    && GameManager.Instance.Player.InteractionManager.CurrentInteraction == interactable)
+                {
+                    GameManager.Instance.Player.InteractionManager.EndInteraction();
+                }
+            }
+
+            Vector3 localPos = transform.InverseTransformPoint(rb.worldCenterOfMass);
 
             bool isNegativeSide = GetIsNegativeSide(localPos);
 
@@ -31,7 +66,22 @@ namespace EscapeWall
 
             Vector3 worldForceDir = transform.TransformDirection(localDir);
             _lastForceDirection = worldForceDir;
+
+            rb.linearVelocity = Vector3.zero;
             rb.AddForce(worldForceDir * _forceStrength, ForceMode.VelocityChange);
+        }
+
+        private void OnTriggerExit(Collider other)
+        {
+            Rigidbody rb = other.attachedRigidbody;
+            if (rb == null || !_activeBodies.TryGetValue(rb, out int count))
+                return;
+
+            count--;
+            if (count <= 0)
+                _activeBodies.Remove(rb);
+            else
+                _activeBodies[rb] = count;
         }
 
         private void OnDrawGizmosSelected()

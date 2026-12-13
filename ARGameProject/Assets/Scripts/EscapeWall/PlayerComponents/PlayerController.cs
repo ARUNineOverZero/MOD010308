@@ -166,7 +166,7 @@ namespace EscapeWall.PlayerComponents
         private bool TryIteract(Vector3 screenPosition, out IInteractable interactable)
         {
             var ray = _camera.ScreenPointToRay(screenPosition);
-            if (Physics.Raycast(ray, out RaycastHit hit, _interactionDistance, _layerMask))
+            if (Physics.Raycast(ray, out RaycastHit hit, _interactionDistance, _layerMask, QueryTriggerInteraction.Ignore))
             {
                 interactable = hit.transform.GetComponentInParent<IInteractable>();
                 return interactable != null;
@@ -179,7 +179,7 @@ namespace EscapeWall.PlayerComponents
         private IButtonInteractable GetButtonIteract(Vector3 screenPosition)
         {
             var ray = _camera.ScreenPointToRay(screenPosition);
-            if (Physics.Raycast(ray, out RaycastHit hit, _interactionDistance, _layerMask))
+            if (Physics.Raycast(ray, out RaycastHit hit, _interactionDistance, _layerMask, QueryTriggerInteraction.Ignore))
                 return hit.transform.GetComponentInParent<IButtonInteractable>();
 
             return null;
