@@ -4,90 +4,101 @@ using UnityEngine.Events;
 
 namespace EscapeWall.Interactive
 {
+    [Serializable]
+    public class MorseEntry
+    {
+        [Tooltip("Morse sequence using '.' and '-' (e.g. '....' for H).")]
+        public string code;
+        public IndicatorLight light;
+    }
+
     public class MorseMachine : MonoBehaviour
     {
-        [Serializable]
-        public class IndicatorLight
-        {
-            public Renderer renderer;
-            public Light pointLight;
-
-            [NonSerialized] public MaterialPropertyBlock propertyBlock;
-        }
-
-        [Header("Buttons")]
+        [Header("Buttons (Optional Direct Links - or wire PressableButton.OnPressed to EnterDot / EnterDash)")]
         [SerializeField] private PressableButton _dotButton;
         [SerializeField] private PressableButton _dashButton;
 
-        [Header("Combinations ('.' and '-')")]
-        [Tooltip("5 Morse combinations for HELLO by default.")]
-        [SerializeField] private string[] _combinations =
+        [Header("Entries (HELLO default)")]
+        [SerializeField] private MorseEntry[] _entries =
         {
-            "....",
-            ".",
-            ".-..",
-            ".-..",
-            "---"
+            new MorseEntry { code = "...." },
+            new MorseEntry { code = "." },
+            new MorseEntry { code = ".-.." },
+            new MorseEntry { code = ".-.." },
+            new MorseEntry { code = "---" }
         };
-
-        [Header("Indicator Lights (5)")]
-        [SerializeField] private IndicatorLight[] _lights = new IndicatorLight[5];
-
-        [Header("Light Colors & Emission")]
-        [SerializeField] private Color _idleColor = Color.red;
-        [SerializeField] private float _idleEmissionIntensity = 0.25f;
-
-        [SerializeField] private Color _inProgressColor = new Color(1f, 0.45f, 0f);
-        [SerializeField] private float _inProgressEmissionIntensity = 2f;
-
-        [SerializeField] private Color _completedColor = Color.green;
-        [SerializeField] private float _completedEmissionIntensity = 2f;
 
         [Header("Events")]
         public UnityEvent OnCorrectSymbol;
-        public UnityEvent OnCombinationCompleted;
+        public UnityEvent OnEntryCompleted;
         public UnityEvent OnIncorrectInput;
         public UnityEvent OnSolved;
 
-        private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
-        private static readonly int ColorId = Shader.PropertyToID("_Color");
-        private static readonly int EmissionColorId = Shader.PropertyToID("_EmissionColor");
-
-        private int _currentCombinationIndex;
+        private int _currentEntryIndex;
         private int _currentSymbolIndex;
         private bool _isSolved;
+        private bool _subscribedDot;
+        private bool _subscribedDash;
 
-        public int CurrentCombinationIndex => _currentCombinationIndex;
+        public int CurrentEntryIndex => _currentEntryIndex;
         public int CurrentSymbolIndex => _currentSymbolIndex;
         public bool IsSolved => _isSolved;
+        public MorseEntry[] Entries => _entries;
 
-        private void Awake()
+        private void Start()
         {
-            InitializeLights();
             RefreshLights();
         }
 
         private void OnEnable()
         {
-            if (_dotButton != null)
-                _dotButton.Pressed += PressDot;
+            if (_dotButton != null && _dotButton.OnPressed.GetPersistentEventCount() == 0)
+            {
+                _dotButton.Pressed += EnterDot;
+                _subscribedDot = true;
+            }
 
-            if (_dashButton != null)
-                _dashButton.Pressed += PressDash;
+            if (_dashButton != null && _dashButton.OnPressed.GetPersistentEventCount() == 0)
+            {
+                _dashButton.Pressed += EnterDash;
+                _subscribedDash = true;
+            }
         }
 
         private void OnDisable()
         {
-            if (_dotButton != null)
-                _dotButton.Pressed -= PressDot;
+            if (_subscribedDot && _dotButton != null)
+                _dotButton.Pressed -= EnterDot;
 
-            if (_dashButton != null)
-                _dashButton.Pressed -= PressDash;
+            if (_subscribedDash && _dashButton != null)
+                _dashButton.Pressed -= EnterDash;
+
+            _subscribedDot = false;
+            _subscribedDash = false;
         }
 
-        public void PressDot() => SubmitSymbol('.');
+        public void EnterDot() => SubmitSymbol('.');
 
-        public void PressDash() => SubmitSymbol('-');
+        public void EnterDash() => SubmitSymbol('-');
+
+        public void PressDot() => EnterDot();
+
+        public void PressDash() => EnterDash();
+
+        public void SubmitSymbol(string symbol)
+        {
+            if (string.IsNullOrEmpty(symbol))
+                return;
+
+            foreach (char c in symbol)
+            {
+                if (c == '.' || c == '-')
+                {
+                    SubmitSymbol(c);
+                    return;
+                }
+            }
+        }
 
         public void SubmitSymbol(char symbol)
         {
@@ -97,34 +108,39 @@ namespace EscapeWall.Interactive
             if (symbol != '.' && symbol != '-')
                 return;
 
-            if (_combinations == null || _combinations.Length == 0)
+            if (_entries == null || _entries.Length == 0)
                 return;
 
-            AdvancePastEmptyCombinations();
-            if (_currentCombinationIndex >= _combinations.Length)
+            AdvancePastEmptyEntries();
+            if (_currentEntryIndex >= _entries.Length)
             {
                 CompleteMachine();
                 return;
             }
 
-            string targetCombo = SanitizeCombination(_combinations[_currentCombinationIndex]);
-            if (_currentSymbolIndex < targetCombo.Length && targetCombo[_currentSymbolIndex] == symbol)
+            string targetCode = SanitizeCode(_entries[_currentEntryIndex]?.code);
+            if (_currentSymbolIndex < targetCode.Length && targetCode[_currentSymbolIndex] == symbol)
             {
                 _currentSymbolIndex++;
                 OnCorrectSymbol?.Invoke();
 
-                if (_currentSymbolIndex >= targetCombo.Length)
+                if (_currentSymbolIndex >= targetCode.Length)
                 {
-                    _currentCombinationIndex++;
+                    _entries[_currentEntryIndex]?.light?.SetGreen();
+                    _currentEntryIndex++;
                     _currentSymbolIndex = 0;
-                    AdvancePastEmptyCombinations();
-                    OnCombinationCompleted?.Invoke();
+                    AdvancePastEmptyEntries();
+                    OnEntryCompleted?.Invoke();
 
-                    if (_currentCombinationIndex >= _combinations.Length)
+                    if (_currentEntryIndex >= _entries.Length)
                     {
                         CompleteMachine();
                         return;
                     }
+                }
+                else
+                {
+                    _entries[_currentEntryIndex]?.light?.SetAmber();
                 }
 
                 RefreshLights();
@@ -140,7 +156,7 @@ namespace EscapeWall.Interactive
         public void ResetSequence()
         {
             _isSolved = false;
-            _currentCombinationIndex = 0;
+            _currentEntryIndex = 0;
             _currentSymbolIndex = 0;
             RefreshLights();
         }
@@ -151,7 +167,7 @@ namespace EscapeWall.Interactive
             if (_isSolved)
                 return;
 
-            _currentCombinationIndex = _combinations != null ? _combinations.Length : 0;
+            _currentEntryIndex = _entries != null ? _entries.Length : 0;
             _currentSymbolIndex = 0;
             CompleteMachine();
         }
@@ -163,18 +179,39 @@ namespace EscapeWall.Interactive
             OnSolved?.Invoke();
         }
 
-        private void AdvancePastEmptyCombinations()
+        private void AdvancePastEmptyEntries()
         {
-            while (_combinations != null
-                   && _currentCombinationIndex < _combinations.Length
-                   && SanitizeCombination(_combinations[_currentCombinationIndex]).Length == 0)
+            while (_entries != null
+                   && _currentEntryIndex < _entries.Length
+                   && SanitizeCode(_entries[_currentEntryIndex]?.code).Length == 0)
             {
-                _currentCombinationIndex++;
+                _entries[_currentEntryIndex]?.light?.SetGreen();
+                _currentEntryIndex++;
                 _currentSymbolIndex = 0;
             }
         }
 
-        private static string SanitizeCombination(string raw)
+        private void RefreshLights()
+        {
+            if (_entries == null)
+                return;
+
+            for (int i = 0; i < _entries.Length; i++)
+            {
+                IndicatorLight light = _entries[i]?.light;
+                if (light == null)
+                    continue;
+
+                if (_isSolved || i < _currentEntryIndex)
+                    light.SetGreen();
+                else if (i == _currentEntryIndex && _currentSymbolIndex > 0)
+                    light.SetAmber();
+                else
+                    light.SetRed();
+            }
+        }
+
+        private static string SanitizeCode(string raw)
         {
             if (string.IsNullOrEmpty(raw))
                 return string.Empty;
@@ -189,77 +226,6 @@ namespace EscapeWall.Interactive
             }
 
             return new string(chars, 0, count);
-        }
-
-        private void InitializeLights()
-        {
-            if (_lights == null)
-                return;
-
-            foreach (IndicatorLight light in _lights)
-            {
-                if (light == null)
-                    continue;
-
-                light.propertyBlock = new MaterialPropertyBlock();
-
-                if (light.renderer != null && light.renderer.sharedMaterial != null)
-                    light.renderer.material.EnableKeyword("_EMISSION");
-            }
-        }
-
-        private void RefreshLights()
-        {
-            if (_lights == null)
-                return;
-
-            for (int i = 0; i < _lights.Length; i++)
-            {
-                IndicatorLight light = _lights[i];
-                if (light == null)
-                    continue;
-
-                if (_isSolved || i < _currentCombinationIndex)
-                {
-                    ApplyLightState(light, _completedColor, _completedEmissionIntensity);
-                }
-                else if (i == _currentCombinationIndex && _currentSymbolIndex > 0)
-                {
-                    ApplyLightState(light, _inProgressColor, _inProgressEmissionIntensity);
-                }
-                else
-                {
-                    ApplyLightState(light, _idleColor, _idleEmissionIntensity);
-                }
-            }
-        }
-
-        private void ApplyLightState(IndicatorLight light, Color color, float emissionIntensity)
-        {
-            if (light.renderer != null)
-            {
-                if (light.propertyBlock == null)
-                    light.propertyBlock = new MaterialPropertyBlock();
-
-                light.renderer.GetPropertyBlock(light.propertyBlock);
-
-                Material mat = light.renderer.sharedMaterial;
-                if (mat != null && mat.HasProperty(BaseColorId))
-                    light.propertyBlock.SetColor(BaseColorId, color);
-                else if (mat != null && mat.HasProperty(ColorId))
-                    light.propertyBlock.SetColor(ColorId, color);
-
-                if (mat != null && mat.HasProperty(EmissionColorId))
-                    light.propertyBlock.SetColor(EmissionColorId, color * emissionIntensity);
-
-                light.renderer.SetPropertyBlock(light.propertyBlock);
-            }
-
-            if (light.pointLight != null)
-            {
-                light.pointLight.color = color;
-                light.pointLight.enabled = emissionIntensity > 0.01f;
-            }
         }
     }
 }
