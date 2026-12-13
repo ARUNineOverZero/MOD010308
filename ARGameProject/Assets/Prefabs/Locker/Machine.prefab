@@ -767,7 +767,19 @@ MonoBehaviour:
       m_Calls: []
   OnSolved:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 246792533591692837}
+        m_TargetAssemblyTypeName: EscapeWall.Animation.LocalTransformTweener, Assembly-CSharp
+        m_MethodName: AnimateToB
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &4918248644124096175
 GameObject:
   m_ObjectHideFlags: 0
@@ -782,6 +794,7 @@ GameObject:
   - component: {fileID: 106153556582490903}
   - component: {fileID: 2389601932077062690}
   - component: {fileID: 2606401494950978832}
+  - component: {fileID: 246792533591692837}
   m_Layer: 0
   m_Name: Door
   m_TagString: Untagged
@@ -797,13 +810,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4918248644124096175}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -0.044596195, y: -0.060058594, z: -0.044053793}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7238088604680320261}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 45, y: 0, z: 0}
 --- !u!114 &3059508199542976720
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1124,6 +1137,58 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 0}
+--- !u!114 &246792533591692837
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4918248644124096175}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07e37ad40a0ed3f4982d925c86e7800f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Animation.LocalTransformTweener
+  _target: {fileID: 429621497987944973}
+  _positionA:
+    localPosition: {x: -0.044596195, y: -0.060058594, z: -0.044053793}
+    localEulerAngles: {x: -0, y: 0, z: 0}
+  _positionB:
+    localPosition: {x: -0.044596195, y: 0.019536257, z: -0.044053793}
+    localEulerAngles: {x: 44.999973, y: -0.000004462034, z: -0.0000018482339}
+  _duration: 0.5
+  _easeCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  _startAtB: 0
+  _sound: {fileID: 0}
+  OnReachedA:
+    m_PersistentCalls:
+      m_Calls: []
+  OnReachedB:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &6759835433127532627
 GameObject:
   m_ObjectHideFlags: 0
