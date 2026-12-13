@@ -28,20 +28,27 @@ namespace EscapeWall.PlayerComponents
         [SerializeField] private Rigidbody _rigidbody;
         private float _radius;
         private Vector3 _screenPosition;
-        public bool HasItem => _rigidbody != null && _inHand != null;
-        private Quaternion _targetRotation;
+        private bool _isHoldLocked;
+        private bool _faceCamera;
+        private Vector3 _cameraFacingRotationOffset;
 
+        public IInteractable InHand => _inHand;
+        public bool HasItem => _rigidbody != null && _inHand != null;
         public bool IsHoldingItem => _rigidbody != null;
+        public bool IsHoldLocked => _isHoldLocked && HasItem;
 
         private void FixedUpdate() => HandleHoveringPhysical();
 
         public bool SetInHand(IInteractable item, Vector3 screenPosition, float radius)
         {
             if (_inHand != null)
-                _inHand.EndInteraction();
+                Drop(_inHand);
 
             _screenPosition = screenPosition;
-             _radius = radius;
+            _radius = radius;
+            _isHoldLocked = false;
+            _faceCamera = false;
+            _cameraFacingRotationOffset = Vector3.zero;
 
             Rigidbody rb = ((Component)item)?.gameObject.GetComponent<Rigidbody>();
 
@@ -61,34 +68,62 @@ namespace EscapeWall.PlayerComponents
             return true;
         }
 
+        public void SetHoldLocked(bool locked)
+        {
+            _isHoldLocked = locked;
+        }
+
+        public void SetFaceCamera(bool faceCamera, Vector3 rotationOffset = default)
+        {
+            _faceCamera = faceCamera;
+            _cameraFacingRotationOffset = rotationOffset;
+        }
+
+        public void SetCameraFacingRotationOffset(Vector3 rotationOffset)
+        {
+            _cameraFacingRotationOffset = rotationOffset;
+        }
+
         public void Drop(IInteractable item = null)
         {
             if (_rigidbody == null || (item != null && item != _inHand)) return;
 
-            if (_inHand != null)
-                _inHand.EndInteraction();
-
+            IInteractable dropped = _inHand;
             _inHand = null;
             _rigidbody = null;
+            _isHoldLocked = false;
+            _faceCamera = false;
+            _cameraFacingRotationOffset = Vector3.zero;
+
+            if (dropped != null)
+                dropped.EndInteraction();
         }
 
         private void HandleHoveringPhysical()
         {
             if (_rigidbody == null || _camera == null) return;
-            
-            var ray = _camera.ScreenPointToRay(new Vector2(_screenPosition.x, _screenPosition.y + _radius * 2));
+
+            Vector2 targetScreenPos = _isHoldLocked
+                ? new Vector2(Screen.width * 0.5f, Screen.height * 0.5f)
+                : new Vector2(_screenPosition.x, _screenPosition.y + _radius * 2f);
+
+            var ray = _camera.ScreenPointToRay(targetScreenPos);
             Vector3 targetPosition = _camera.transform.position + (ray.direction * grabDistance);
             Vector3 directionToTarget = targetPosition - _rigidbody.transform.position;
             _rigidbody.linearVelocity = directionToTarget * hoverSpeed;
 
-            Quaternion rotationDifference = Quaternion.Euler(0, transform.eulerAngles.y, 0) * _targetRotation;
+            if (!_faceCamera)
+                return;
+
+            Quaternion targetRotation = _camera.transform.rotation * Quaternion.Euler(_cameraFacingRotationOffset);
+            Quaternion rotationDifference = targetRotation * Quaternion.Inverse(_rigidbody.rotation);
             rotationDifference.ToAngleAxis(out float angleInDegrees, out Vector3 rotationAxis);
 
             if (angleInDegrees > 180f)
                 angleInDegrees -= 360f;
 
-            if (Mathf.Abs(angleInDegrees) > 0.5f)
-                _rigidbody.angularVelocity = rotationAxis * (angleInDegrees * Mathf.Deg2Rad * rotationMagnetSpeed);
+            if (Mathf.Abs(angleInDegrees) > 0.5f && rotationAxis.sqrMagnitude > 0.0001f && !float.IsNaN(rotationAxis.x))
+                _rigidbody.angularVelocity = rotationAxis.normalized * (angleInDegrees * Mathf.Deg2Rad * rotationMagnetSpeed);
             else
                 _rigidbody.angularVelocity = Vector3.Lerp(_rigidbody.angularVelocity, Vector3.zero, Time.fixedDeltaTime * 15f);
         }

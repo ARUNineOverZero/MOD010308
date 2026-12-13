@@ -27,9 +27,22 @@ namespace EscapeWall.PlayerComponents
 
             if (_interactionManager == null)
                 _interactionManager = GameManager.Instance.Player.InteractionManager;
+
+            if (_playerHand == null)
+                _playerHand = GameManager.Instance.Player.PlayerHand;
         }
 
-        public void Update() => _interactionManager.HoverInteract(GetButtonIteract(new Vector3(Screen.width * .5f, Screen.height * .5f, 0f)));
+        public void Update()
+        {
+            IButtonInteractable target = null;
+
+            if (_playerHand != null && _playerHand.HasItem && _playerHand.InHand is IButtonInteractable heldInteractable && heldInteractable.CanButtonInteract)
+                target = heldInteractable;
+            else
+                target = GetButtonIteract(new Vector3(Screen.width * .5f, Screen.height * .5f, 0f));
+
+            _interactionManager.HoverInteract(target);
+        }
 
         private void OnEnable()
         {
@@ -87,6 +100,9 @@ namespace EscapeWall.PlayerComponents
             switch (data.fingerId)
             {
                 case 0:
+                    if (_playerHand != null && _playerHand.IsHoldLocked)
+                        break;
+
                     if (TryIteract(data.position, out IInteractable interactable))
                         _interactionManager.BeginInteraction(interactable, data.position, data.radius);
                     break;
@@ -103,6 +119,9 @@ namespace EscapeWall.PlayerComponents
             switch (data.fingerId)
             {
                 case 0:
+                    if (_playerHand != null && _playerHand.IsHoldLocked)
+                        break;
+
                     if (_playerHand.HasItem)
                     {
                         _playerHand.UpdateScreenPosition(data.position, data.radius);
@@ -121,6 +140,9 @@ namespace EscapeWall.PlayerComponents
             switch (data.fingerId)
             {
                 case 0:
+                    if (_playerHand != null && _playerHand.IsHoldLocked)
+                        break;
+
                     _interactionManager.EndInteraction();
                     break;
                 default:

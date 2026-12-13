@@ -19,7 +19,12 @@ namespace EscapeWall.PlayerComponents.Interaction
         public void HoverInteract(IButtonInteractable buttonInteract)
         {
             if (buttonInteract != null && !buttonInteract.CanButtonInteract) buttonInteract = null;
-            if (buttonInteract == _buttonInteract) return;
+            if (buttonInteract == _buttonInteract)
+            {
+                if (_buttonInteract != null && _buttonText != null)
+                    _buttonText.text = _buttonInteract.ButtonText;
+                return;
+            }
 
             _buttonInteract = buttonInteract;
 
