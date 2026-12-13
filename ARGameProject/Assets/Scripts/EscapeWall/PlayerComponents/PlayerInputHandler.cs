@@ -32,6 +32,7 @@ namespace EscapeWall.PlayerComponents
         public event Action<FingerData> OnFingerDown;
         public event Action<FingerData> OnFingerUp;
         public event Action<FingerData> OnFingerMove;
+        public event Action OnInteractPressed;
         private readonly Dictionary<int, FingerData> _activeFingers = new();
         public IReadOnlyDictionary<int, FingerData> ActiveFingers => _activeFingers;
         public bool HasActiveFinger => _activeFingers.Count > 0;
@@ -63,14 +64,24 @@ namespace EscapeWall.PlayerComponents
             Touch.onFingerMove -= HandleFingerMove;
         }
 
-#if UNITY_EDITOR
+#if UNITY_EDITOR || UNITY_STANDALONE
 
         private void Update()
         {
+#if UNITY_EDITOR
             HandleMouse();
+#endif
+            HandleKeyboard();
         }
 
+        private void HandleKeyboard()
+        {
+            if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
+                OnInteractPressed?.Invoke();
+        }
+#endif
 
+#if UNITY_EDITOR
         private void HandleMouse()
         {
             if (Mouse.current == null) return;

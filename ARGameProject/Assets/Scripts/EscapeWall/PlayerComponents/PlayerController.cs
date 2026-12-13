@@ -63,6 +63,7 @@ namespace EscapeWall.PlayerComponents
             _inputHandler.OnFingerDown += HandleFingerDown;
             _inputHandler.OnFingerMove += HandleFingerMove;
             _inputHandler.OnFingerUp += HandleFingerUp;
+            _inputHandler.OnInteractPressed += HandleInteractPressed;
         }
 
         private void DeregisterActions()
@@ -70,7 +71,10 @@ namespace EscapeWall.PlayerComponents
             _inputHandler.OnFingerDown -= HandleFingerDown;
             _inputHandler.OnFingerMove -= HandleFingerMove;
             _inputHandler.OnFingerUp -= HandleFingerUp;
+            _inputHandler.OnInteractPressed -= HandleInteractPressed;
         }
+
+        private void HandleInteractPressed() => _interactionManager.InteractButtonPressed();
 
 
         private bool TryIteract(Vector3 screenPosition, out IInteractable interactable)

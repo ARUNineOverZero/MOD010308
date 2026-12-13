@@ -18,7 +18,8 @@ namespace EscapeWall.Items
 
         [Header("Page UI")]
         [SerializeField] private GameObject _pageCanvas;
-        [SerializeField] private TMP_Text _pageText;
+        [SerializeField] private TMP_Text _pageTextLeft;
+        [SerializeField] private TMP_Text _pageTextRight;
         [SerializeField] private TMP_Text _pageNumberText;
         [SerializeField] private Button _previousPageButton;
         [SerializeField] private Button _nextPageButton;
@@ -199,7 +200,7 @@ namespace EscapeWall.Items
                 return;
             }
 
-            SetPage(_currentPage + direction);
+            SetPage(_currentPage + direction * 2);
         }
 
         public void NextPage() => TurnPage(1);
@@ -209,29 +210,62 @@ namespace EscapeWall.Items
         public void SetPage(int pageIndex)
         {
             int count = PageCount;
-            _currentPage = count > 0 ? Mathf.Clamp(pageIndex, 0, count - 1) : 0;
+            if (count == 0)
+            {
+                _currentPage = 0;
+            }
+            else
+            {
+                int clamped = Mathf.Clamp(pageIndex, 0, count - 1);
+                _currentPage = (clamped / 2) * 2;
+            }
+
             UpdatePageUI();
         }
 
         private void UpdatePageUI()
         {
             int count = PageCount;
-            _currentPage = count > 0 ? Mathf.Clamp(_currentPage, 0, count - 1) : 0;
+            if (count == 0)
+            {
+                _currentPage = 0;
+            }
+            else
+            {
+                int clamped = Mathf.Clamp(_currentPage, 0, count - 1);
+                _currentPage = (clamped / 2) * 2;
+            }
 
-            if (_pageText != null)
-                _pageText.text = count > 0 ? (_pages[_currentPage] ?? string.Empty) : string.Empty;
+            int leftIndex = _currentPage;
+            int rightIndex = _currentPage + 1;
+
+            if (_pageTextLeft != null)
+                _pageTextLeft.text = leftIndex < count ? (_pages[leftIndex] ?? string.Empty) : string.Empty;
+
+            if (_pageTextRight != null)
+                _pageTextRight.text = rightIndex < count ? (_pages[rightIndex] ?? string.Empty) : string.Empty;
 
             if (_pageNumberText != null)
             {
-                int displayPage = count > 0 ? _currentPage + 1 : 0;
-                _pageNumberText.text = $"Page: {displayPage}/{count}";
+                if (count == 0)
+                {
+                    _pageNumberText.text = "Page: 0/0";
+                }
+                else if (rightIndex < count)
+                {
+                    _pageNumberText.text = $"Page: {leftIndex + 1}-{rightIndex + 1}/{count}";
+                }
+                else
+                {
+                    _pageNumberText.text = $"Page: {leftIndex + 1}/{count}";
+                }
             }
 
             if (_previousPageButton != null)
                 _previousPageButton.interactable = count > 0 && _currentPage > 0;
 
             if (_nextPageButton != null)
-                _nextPageButton.interactable = count > 0 && _currentPage < count - 1;
+                _nextPageButton.interactable = count > 0 && _currentPage + 2 < count;
         }
 
         private void SetPageCanvasActive(bool active)
@@ -302,6 +336,39 @@ namespace EscapeWall.Items
                 rightEuler.z = angle;
                 _pagesRight.localEulerAngles = rightEuler;
             }
+        }
+        
+        [ContextMenu("Open")]
+        private void SetToOpen()
+        {
+            _isOpen = true;
+            _currentPosition = 1f;
+            _targetPosition = 1f;
+            ApplyPageAngles(_openAngle);
+            UpdatePageUI();
+            SetPageCanvasActive(true);
+            MarkEditorDirty();
+        }
+
+        [ContextMenu("Close")]
+        private void SetToClose()
+        {
+            _isOpen = false;
+            _currentPosition = 0f;
+            _targetPosition = 0f;
+            ApplyPageAngles(0f);
+            SetPageCanvasActive(false);
+            MarkEditorDirty();
+        }
+
+        private void MarkEditorDirty()
+        {
+#if UNITY_EDITOR
+            if (_pagesLeft != null) UnityEditor.EditorUtility.SetDirty(_pagesLeft);
+            if (_pagesRight != null) UnityEditor.EditorUtility.SetDirty(_pagesRight);
+            if (_pageCanvas != null) UnityEditor.EditorUtility.SetDirty(_pageCanvas);
+            UnityEditor.EditorUtility.SetDirty(this);
+#endif
         }
     }
 }
