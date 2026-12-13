@@ -8128,7 +8128,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 1828812993}
+    m_TransformParent: {fileID: 1305081472}
     m_Modifications:
     - target: {fileID: 493971041879212637, guid: f38290cac3dd0b34a8d19b07da94922c, type: 3}
       propertyPath: m_Mesh
@@ -11122,39 +11122,6 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
---- !u!1 &706570324
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 706570325}
-  m_Layer: 0
-  m_Name: Hidden
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!4 &706570325
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 706570324}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 412869658}
-  - {fileID: 1445005739}
-  m_Father: {fileID: 1828812993}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!43 &716097501
 Mesh:
   m_ObjectHideFlags: 0
@@ -20563,7 +20530,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 1828812993}
+    m_TransformParent: {fileID: 1305081472}
     m_Modifications:
     - target: {fileID: 493971041879212637, guid: f38290cac3dd0b34a8d19b07da94922c, type: 3}
       propertyPath: m_Mesh
@@ -22829,6 +22796,16 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1300297427}
   m_CullTransparentMesh: 1
+--- !u!1 &1305081471 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2426822828059904394, guid: 135f643b8831a314998a194786bda738, type: 3}
+  m_PrefabInstance: {fileID: 1719672080}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1305081472 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4501138445561895784, guid: 135f643b8831a314998a194786bda738, type: 3}
+  m_PrefabInstance: {fileID: 1719672080}
+  m_PrefabAsset: {fileID: 0}
 --- !u!43 &1315710927
 Mesh:
   m_ObjectHideFlags: 0
@@ -23061,14 +23038,14 @@ MonoBehaviour:
     togglesLights: 1
   - label: Player A - Right Lever
     lever: {fileID: 1445005740}
-    togglesLights: 11
+    togglesLights: 5
   - label: Player B - Right Lever (Mirror of A Left)
     lever: {fileID: 347958218}
-    togglesLights: 8
+    togglesLights: 10
   - label: Player B - Left Lever (Mirror of A Right)
     lever: {fileID: 2009851236}
-    togglesLights: 13
-  _lockWhenSolved: 1
+    togglesLights: 8
+  _lockWhenSolved: 0
   OnLightsChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -24825,7 +24802,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 706570325}
+    m_TransformParent: {fileID: 1305081472}
     m_Modifications:
     - target: {fileID: 172413496171908967, guid: 37a8273e2869bd14b8b0bd2687c54142, type: 3}
       propertyPath: m_Mesh
@@ -30967,6 +30944,34 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 716097501}
+    - target: {fileID: 242441220937312468, guid: 135f643b8831a314998a194786bda738, type: 3}
+      propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.size
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 242441220937312468, guid: 135f643b8831a314998a194786bda738, type: 3}
+      propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[5].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 242441220937312468, guid: 135f643b8831a314998a194786bda738, type: 3}
+      propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[5].m_Target
+      value: 
+      objectReference: {fileID: 1305081471}
+    - target: {fileID: 242441220937312468, guid: 135f643b8831a314998a194786bda738, type: 3}
+      propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[5].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 242441220937312468, guid: 135f643b8831a314998a194786bda738, type: 3}
+      propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[5].m_MethodName
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 242441220937312468, guid: 135f643b8831a314998a194786bda738, type: 3}
+      propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[5].m_TargetAssemblyTypeName
+      value: EscapeWall.Interactive.IndicatorLight, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 242441220937312468, guid: 135f643b8831a314998a194786bda738, type: 3}
+      propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[5].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 286256801286448985, guid: 135f643b8831a314998a194786bda738, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -33181,13 +33186,16 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2618629527978899220, guid: 135f643b8831a314998a194786bda738, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1317217107}
-    - targetCorrespondingSourceObject: {fileID: 1530808642132041107, guid: 135f643b8831a314998a194786bda738, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 4501138445561895784, guid: 135f643b8831a314998a194786bda738, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 706570325}
-    - targetCorrespondingSourceObject: {fileID: 1530808642132041107, guid: 135f643b8831a314998a194786bda738, type: 3}
+      addedObject: {fileID: 412869658}
+    - targetCorrespondingSourceObject: {fileID: 4501138445561895784, guid: 135f643b8831a314998a194786bda738, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1445005739}
+    - targetCorrespondingSourceObject: {fileID: 4501138445561895784, guid: 135f643b8831a314998a194786bda738, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1174945702}
-    - targetCorrespondingSourceObject: {fileID: 1530808642132041107, guid: 135f643b8831a314998a194786bda738, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 4501138445561895784, guid: 135f643b8831a314998a194786bda738, type: 3}
       insertIndex: -1
       addedObject: {fileID: 507774365}
     - targetCorrespondingSourceObject: {fileID: 2773988426202102074, guid: 135f643b8831a314998a194786bda738, type: 3}
@@ -35250,11 +35258,6 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
---- !u!4 &1828812993 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 1530808642132041107, guid: 135f643b8831a314998a194786bda738, type: 3}
-  m_PrefabInstance: {fileID: 1719672080}
-  m_PrefabAsset: {fileID: 0}
 --- !u!43 &1847505525
 Mesh:
   m_ObjectHideFlags: 0
@@ -40428,7 +40431,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 706570325}
+    m_TransformParent: {fileID: 1305081472}
     m_Modifications:
     - target: {fileID: 172413496171908967, guid: 37a8273e2869bd14b8b0bd2687c54142, type: 3}
       propertyPath: m_Mesh
