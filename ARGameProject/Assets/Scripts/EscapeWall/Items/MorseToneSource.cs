@@ -32,7 +32,7 @@ namespace EscapeWall.Items
             _audioSource.spatialBlend = 1f;
             _audioSource.minDistance = _minDistance;
             _audioSource.maxDistance = _maxDistance;
-            _audioSource.rolloffMode = AudioRolloffMode.Logarithmic;
+            _audioSource.rolloffMode = AudioRolloffMode.Linear;
             _audioSource.volume = 0f;
         }
 
@@ -50,6 +50,10 @@ namespace EscapeWall.Items
                 float t = (float)i / sampleRate;
                 data[i] = Mathf.Sin(2f * Mathf.PI * _frequency * t);
             }
+            
+            
+                
+                
 
             clip.SetData(data, 0);
             _audioSource.clip = clip;

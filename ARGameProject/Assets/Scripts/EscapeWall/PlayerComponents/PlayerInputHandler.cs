@@ -76,8 +76,26 @@ namespace EscapeWall.PlayerComponents
 
         private void HandleKeyboard()
         {
+            if (IsTypingInInputField())
+                return;
+
             if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
                 OnInteractPressed?.Invoke();
+        }
+
+        private bool IsTypingInInputField()
+        {
+            if (EventSystem.current == null || EventSystem.current.currentSelectedGameObject == null)
+                return false;
+
+            GameObject selected = EventSystem.current.currentSelectedGameObject;
+            if (selected.TryGetComponent(out TMPro.TMP_InputField tmpInput) && tmpInput.isFocused)
+                return true;
+
+            if (selected.TryGetComponent(out UnityEngine.UI.InputField legacyInput) && legacyInput.isFocused)
+                return true;
+
+            return false;
         }
 #endif
 
