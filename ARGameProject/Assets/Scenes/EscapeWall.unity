@@ -26497,6 +26497,150 @@ PrefabInstance:
       propertyPath: m_VersionIndex
       value: 3049
       objectReference: {fileID: 0}
+    - target: {fileID: 7836562909346148818, guid: 135f643b8831a314998a194786bda738, type: 3}
+      propertyPath: _pages.Array.size
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 7836562909346148818, guid: 135f643b8831a314998a194786bda738, type: 3}
+      propertyPath: '_pages.Array.data[0]'
+      value: 'MORSE CODE
+
+
+
+        A way to send letters using
+
+        short and
+        long signals.
+
+
+
+        .  = Dot  (short flash / beep)
+
+        -  = Dash
+        (long flash / beep)
+
+
+
+        Short pause = next letter
+
+        Long pause 
+        = word repeats
+
+'
+      objectReference: {fileID: 0}
+    - target: {fileID: 7836562909346148818, guid: 135f643b8831a314998a194786bda738, type: 3}
+      propertyPath: '_pages.Array.data[1]'
+      value: 'Listen and watch closely.
+
+        Write down each . and -
+
+        as
+        you see or hear it.'
+      objectReference: {fileID: 0}
+    - target: {fileID: 7836562909346148818, guid: 135f643b8831a314998a194786bda738, type: 3}
+      propertyPath: '_pages.Array.data[2]'
+      value: 'MORSE CODE (A - I)
+
+
+
+        A = .-
+
+        B = -...
+
+        C =
+        -.-.
+
+        D = -..
+
+        E = .
+
+        F = ..-.
+
+        G = --.
+
+        H
+        = ....
+
+        I = ..'
+      objectReference: {fileID: 0}
+    - target: {fileID: 7836562909346148818, guid: 135f643b8831a314998a194786bda738, type: 3}
+      propertyPath: '_pages.Array.data[3]'
+      value: 'MORSE CODE (J - R)
+
+
+
+        J = .---
+
+        K = -.-
+
+        L
+        = .-..
+
+        M = --
+
+        N = -.
+
+        O = ---
+
+        P = .--.
+
+        Q
+        = --.-
+
+        R = .-.'
+      objectReference: {fileID: 0}
+    - target: {fileID: 7836562909346148818, guid: 135f643b8831a314998a194786bda738, type: 3}
+      propertyPath: '_pages.Array.data[4]'
+      value: 'MORSE CODE (S - Z)
+
+
+
+        S = ...
+
+        T = -
+
+        U = ..-
+
+        V
+        = ...-
+
+        W = .--
+
+        X = -..-
+
+        Y = -.--
+
+        Z =
+        --..'
+      objectReference: {fileID: 0}
+    - target: {fileID: 7836562909346148818, guid: 135f643b8831a314998a194786bda738, type: 3}
+      propertyPath: '_pages.Array.data[5]'
+      value: 'NUMBERS (0 - 9)
+
+
+
+        0 = -----
+
+        1 = .----
+
+        2
+        = ..---
+
+        3 = ...--
+
+        4 = ....-
+
+        5 = .....
+
+        6
+        = -....
+
+        7 = --...
+
+        8 = ---..
+
+        9 = ----.'
+      objectReference: {fileID: 0}
     - target: {fileID: 7871906879068265241, guid: 135f643b8831a314998a194786bda738, type: 3}
       propertyPath: m_Mesh
       value: 
