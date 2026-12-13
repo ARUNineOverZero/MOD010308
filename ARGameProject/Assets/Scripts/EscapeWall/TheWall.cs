@@ -13,6 +13,23 @@ namespace EscapeWall
         public UnityEvent OnDeactivatePlayerOne;
         public UnityEvent OnDeactivatePlayerTwo;
 
+        public bool IsPlayerOneActive => _playerOne != null && _playerOne.activeSelf;
+        public bool IsPlayerTwoActive => _playerTwo != null && _playerTwo.activeSelf;
+
+        public Side ActivePlayerSide
+        {
+            get
+            {
+                if (IsPlayerOneActive && !IsPlayerTwoActive)
+                    return Side.Back;
+
+                if (IsPlayerTwoActive && !IsPlayerOneActive)
+                    return Side.Front;
+
+                return GameManager.Instance != null ? GameManager.Instance.CameraSideOfWall : Side.None;
+            }
+        }
+
         public void ActivatePlayerOne()
         {
             _playerOne.SetActive(true);

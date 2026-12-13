@@ -47,6 +47,17 @@ namespace EscapeWall
         public bool isCheckingSideOfWall = true;
         private Side _cameraSideOfWall = Side.None;
         public Side CameraSideOfWall => _cameraSideOfWall;
+        private TheWall _theWall;
+        public Side ActivePlayerSide
+        {
+            get
+            {
+                if (_theWall == null && _worldRoot != null)
+                    _theWall = _worldRoot.GetComponent<TheWall>();
+
+                return _theWall != null ? _theWall.ActivePlayerSide : _cameraSideOfWall;
+            }
+        }
         public UnityEvent<string> onSideOfWallChanged;
 
         private void Awake()

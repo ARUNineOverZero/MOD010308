@@ -23,9 +23,17 @@ namespace EscapeWall.Interactive
         public UnityEvent OnConditionsLost;
         public UnityEvent OnFirstUnlocked;
 
+        private TheWall _theWall;
         private bool _lastShouldOpen;
         private bool _hasEvaluated;
         private bool _firstUnlockedFired;
+
+        private Side ActiveSide =>
+            _theWall != null
+                ? _theWall.ActivePlayerSide
+                : GameManager.Instance != null
+                    ? GameManager.Instance.ActivePlayerSide
+                    : Side.None;
 
         public bool IsHatchClosed
         {
@@ -51,8 +59,7 @@ namespace EscapeWall.Interactive
                 if (_keySocket == null && _weightedTable == null)
                     return false;
 
-                if (_requiredSide != Side.None
-                    && (GameManager.Instance == null || GameManager.Instance.CameraSideOfWall != _requiredSide))
+                if (_requiredSide != Side.None && ActiveSide != _requiredSide)
                 {
                     return false;
                 }
@@ -74,6 +81,8 @@ namespace EscapeWall.Interactive
         {
             if (_slidingDoor == null)
                 _slidingDoor = GetComponent<SlidingDoor>();
+
+            _theWall = GetComponentInParent<TheWall>();
         }
 
         private void Update()
@@ -85,6 +94,11 @@ namespace EscapeWall.Interactive
         {
             if (_slidingDoor == null || !_slidingDoor.gameObject.activeInHierarchy)
                 return;
+
+            if (_requiredSide != Side.None && ActiveSide != _requiredSide)
+            {
+                return;
+            }
 
             bool shouldOpen = AreConditionsMet;
 
