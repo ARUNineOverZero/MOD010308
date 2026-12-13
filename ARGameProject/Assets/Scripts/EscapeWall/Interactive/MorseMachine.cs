@@ -52,17 +52,32 @@ namespace EscapeWall.Interactive
 
         private void OnEnable()
         {
-            if (_dotButton != null && _dotButton.OnPressed.GetPersistentEventCount() == 0)
+            if (_dotButton != null && !IsAlreadyWiredInInspector(_dotButton))
             {
                 _dotButton.Pressed += EnterDot;
                 _subscribedDot = true;
             }
 
-            if (_dashButton != null && _dashButton.OnPressed.GetPersistentEventCount() == 0)
+            if (_dashButton != null && !IsAlreadyWiredInInspector(_dashButton))
             {
                 _dashButton.Pressed += EnterDash;
                 _subscribedDash = true;
             }
+        }
+
+        private bool IsAlreadyWiredInInspector(PressableButton button)
+        {
+            if (button == null || button.OnPressed == null)
+                return false;
+
+            int count = button.OnPressed.GetPersistentEventCount();
+            for (int i = 0; i < count; i++)
+            {
+                if (button.OnPressed.GetPersistentTarget(i) == this)
+                    return true;
+            }
+
+            return false;
         }
 
         private void OnDisable()
