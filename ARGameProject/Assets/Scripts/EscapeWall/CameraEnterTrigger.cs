@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using EscapeWall.PlayerComponents.Interaction;
+using EscapeWall.Items;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -17,7 +17,9 @@ namespace EscapeWall
         public UnityEvent OnEnter;
         public UnityEvent OnExit;
 
-        private readonly HashSet<IInteractable> _interactables = new();
+        private readonly Dictionary<PhysicalItem, HashSet<Collider>> _itemColliders = new();
+        private readonly List<PhysicalItem> _staleItems = new();
+        private readonly List<Collider> _staleColliders = new();
         private bool _playerInside;
         private bool _wasInside;
 
@@ -27,10 +29,26 @@ namespace EscapeWall
                 _playerTransform = GameManager.Instance.Player.transform;
         }
 
+        private void OnDisable()
+        {
+            _playerInside = false;
+            _itemColliders.Clear();
+            _staleItems.Clear();
+            _staleColliders.Clear();
+
+            if (_wasInside)
+            {
+                _wasInside = false;
+                OnExit?.Invoke();
+            }
+        }
+
         private void Update()
         {
+            PruneStaleItems();
+
             bool playerInBox = IsInsideBox(_playerTransform);
-            bool isInside = playerInBox || _playerInside || _interactables.Count > 0;
+            bool isInside = playerInBox || _playerInside || _itemColliders.Count > 0;
 
             if (isInside && !_wasInside)
                 OnEnter?.Invoke();
@@ -39,6 +57,42 @@ namespace EscapeWall
                 OnExit?.Invoke();
 
             _wasInside = isInside;
+        }
+
+        private void PruneStaleItems()
+        {
+            if (_itemColliders.Count == 0)
+                return;
+
+            _staleItems.Clear();
+
+            foreach (var kvp in _itemColliders)
+            {
+                PhysicalItem item = kvp.Key;
+                HashSet<Collider> cols = kvp.Value;
+
+                if (item == null || !item.enabled || !item.gameObject.activeInHierarchy || item.Rigidbody == null)
+                {
+                    _staleItems.Add(item);
+                    continue;
+                }
+
+                _staleColliders.Clear();
+                foreach (Collider c in cols)
+                {
+                    if (c == null || !c.enabled || !c.gameObject.activeInHierarchy)
+                        _staleColliders.Add(c);
+                }
+
+                foreach (Collider c in _staleColliders)
+                    cols.Remove(c);
+
+                if (cols.Count == 0)
+                    _staleItems.Add(item);
+            }
+
+            foreach (PhysicalItem item in _staleItems)
+                _itemColliders.Remove(item);
         }
 
         private bool IsInsideBox(Transform target)
@@ -68,9 +122,17 @@ namespace EscapeWall
                 return;
             }
 
-            var interactable = other.GetComponentInParent<IInteractable>();
-            if (interactable != null)
-                _interactables.Add(interactable);
+            PhysicalItem item = other.GetComponentInParent<PhysicalItem>();
+            if (item != null && item.Rigidbody != null)
+            {
+                if (!_itemColliders.TryGetValue(item, out HashSet<Collider> cols))
+                {
+                    cols = new HashSet<Collider>();
+                    _itemColliders[item] = cols;
+                }
+
+                cols.Add(other);
+            }
         }
 
         private void OnTriggerExit(Collider other)
@@ -80,18 +142,20 @@ namespace EscapeWall
                 _playerInside = false;
                 return;
             }
-            var interactable = other.GetComponentInParent<IInteractable>();
-            if (interactable != null)
-            {
-                var comp = (Component)interactable;
-                if (comp != null)
-                {
-                    var localPosition = transform.InverseTransformPoint(comp.transform.position);
-                    var parent = localPosition.z < 0 ? _player1Transform : _player2Transform;
-                    comp.transform.parent = parent;
-                }
 
-                _interactables.Remove(interactable);
+            PhysicalItem item = other.GetComponentInParent<PhysicalItem>();
+            if (item != null && _itemColliders.TryGetValue(item, out HashSet<Collider> cols))
+            {
+                cols.Remove(other);
+                if (cols.Count == 0)
+                {
+                    _itemColliders.Remove(item);
+
+                    Vector3 localPosition = transform.InverseTransformPoint(item.transform.position);
+                    Transform parent = localPosition.z < 0 ? _player1Transform : _player2Transform;
+                    if (parent != null)
+                        item.transform.parent = parent;
+                }
             }
         }
 

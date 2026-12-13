@@ -30,6 +30,18 @@ namespace EscapeWall.Interactive
             ApplyRotation();
         }
 
+        private void OnDisable()
+        {
+            if (_openCloseCoroutine != null)
+            {
+                StopCoroutine(_openCloseCoroutine);
+                _openCloseCoroutine = null;
+            }
+
+            _currentPosition = _target;
+            ApplyRotation();
+        }
+
         public void Open()
         {
             if (!_allowOpen || _isOpen)

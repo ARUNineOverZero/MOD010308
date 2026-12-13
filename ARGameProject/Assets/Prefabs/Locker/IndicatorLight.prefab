@@ -2312,6 +2312,7 @@ GameObject:
   - component: {fileID: 4775633298257629073}
   - component: {fileID: 7322753881736379945}
   - component: {fileID: 7718192648629914983}
+  - component: {fileID: 7186982563336987632}
   m_Layer: 0
   m_Name: IndicatorLight
   m_TagString: Untagged
@@ -2976,3 +2977,24 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 0}
+--- !u!114 &7186982563336987632
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3970728100980071513}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01376b91368e90a44aa1fc73c6f99abf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Interactive.IndicatorLight
+  _renderer: {fileID: 5920836294436282060}
+  _pointLight: {fileID: 0}
+  _initialState: 0
+  _redColor: {r: 1, g: 0, b: 0, a: 1}
+  _redEmissionIntensity: 0.25
+  _amberColor: {r: 1, g: 0.55, b: 0, a: 1}
+  _amberEmissionIntensity: 2
+  _greenColor: {r: 0, g: 1, b: 0, a: 1}
+  _greenEmissionIntensity: 2
