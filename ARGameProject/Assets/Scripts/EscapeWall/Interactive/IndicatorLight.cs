@@ -34,11 +34,30 @@ namespace EscapeWall.Interactive
 
         private MaterialPropertyBlock _propertyBlock;
         private IndicatorLightState _currentState;
+        private bool _initialized;
+        private bool _hasExplicitState;
 
         public IndicatorLightState CurrentState => _currentState;
 
         private void Awake()
         {
+            Initialize();
+            SetState(_hasExplicitState ? _currentState : _initialState);
+        }
+
+        private void OnEnable()
+        {
+            if (_initialized)
+                ApplyCurrentState();
+        }
+
+        private void Initialize()
+        {
+            if (_initialized)
+                return;
+
+            _initialized = true;
+
             if (_renderer == null)
                 _renderer = GetComponentInChildren<Renderer>();
 
@@ -49,8 +68,6 @@ namespace EscapeWall.Interactive
 
             if (_renderer != null && _renderer.sharedMaterial != null)
                 _renderer.material.EnableKeyword("_EMISSION");
-
-            SetState(_initialState);
         }
 
         [ContextMenu("Set Red")]
@@ -64,9 +81,19 @@ namespace EscapeWall.Interactive
 
         public void SetState(IndicatorLightState state)
         {
+            _hasExplicitState = true;
             _currentState = state;
 
-            switch (state)
+            if (!_initialized && gameObject.activeInHierarchy)
+                Initialize();
+
+            if (_initialized)
+                ApplyCurrentState();
+        }
+
+        private void ApplyCurrentState()
+        {
+            switch (_currentState)
             {
                 case IndicatorLightState.Amber:
                     ApplyColor(_amberColor, _amberEmissionIntensity);
