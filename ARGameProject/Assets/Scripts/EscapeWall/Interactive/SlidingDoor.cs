@@ -1,4 +1,5 @@
 using System.Collections;
+using EscapeWall.Audio;
 using UnityEngine;
 
 namespace EscapeWall.Interactive
@@ -9,6 +10,9 @@ namespace EscapeWall.Interactive
         [SerializeField] private Vector3 _closePosition;
         [SerializeField] private Vector3 _openPosition;
         [SerializeField] private float _speed = 4f;
+        [SerializeField] private ProceduralSoundGenerator _sound;
+        
+        
 
         [Header("State")]
         [SerializeField] private bool _isOpen;
@@ -54,7 +58,8 @@ namespace EscapeWall.Interactive
         {
             if (_moveCoroutine != null)
                 return;
-
+            
+            _sound.Play();
             _moveCoroutine = StartCoroutine(MoveDoor());
         }
 
