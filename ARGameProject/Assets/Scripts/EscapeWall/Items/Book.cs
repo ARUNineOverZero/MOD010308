@@ -27,6 +27,11 @@ namespace EscapeWall.Items
         [Header("Reading Rotation")]
         [SerializeField] private Vector3 _openRotationOffset;
 
+        [Header("Inspect / Zoom Distance")]
+        [SerializeField] private float _minInspectDistance = 0.25f;
+        [SerializeField] private float _maxInspectDistance = 0.7f;
+        [SerializeField] private float _defaultInspectDistance = 0.4f;
+
         [Header("Animation")]
         [SerializeField] private float _openSpeed = 1f;
         [SerializeField] private float _openAngle = 90f;
@@ -64,6 +69,10 @@ namespace EscapeWall.Items
                 _nextPageButton.onClick.AddListener(NextPage);
                 _boundNextListener = true;
             }
+
+            if (_pageTextLeft != null) _pageTextLeft.raycastTarget = false;
+            if (_pageTextRight != null) _pageTextRight.raycastTarget = false;
+            if (_pageNumberText != null) _pageNumberText.raycastTarget = false;
 
             SetPageCanvasActive(false);
             UpdatePageUI();
@@ -114,7 +123,10 @@ namespace EscapeWall.Items
                 : null;
 
             if (hand != null && hand.InHand == (IInteractable)this)
+            {
                 hand.SetCameraFacingRotationOffset(_openRotationOffset);
+                hand.UpdateHoldLockDistances(_minInspectDistance, _maxInspectDistance);
+            }
         }
 
         public void Interact() => ToggleOpen();
@@ -153,7 +165,7 @@ namespace EscapeWall.Items
             PlayerHand hand = GameManager.Instance.Player.PlayerHand;
             if (hand != null && hand.InHand == (IInteractable)this)
             {
-                hand.SetHoldLocked(true);
+                hand.SetHoldLocked(true, _minInspectDistance, _maxInspectDistance, _defaultInspectDistance);
                 hand.SetFaceCamera(true, _openRotationOffset);
             }
 

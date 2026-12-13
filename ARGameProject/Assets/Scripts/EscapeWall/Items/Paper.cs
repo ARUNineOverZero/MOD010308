@@ -3,12 +3,17 @@ using EscapeWall.PlayerComponents.Interaction;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 namespace EscapeWall.Items
 {
     public class Paper : PhysicalItem, IButtonInteractable
     {
+        private static int _activeWritingCount;
+        public static bool IsAnyPaperWriting => _activeWritingCount > 0;
+
         [Header("Paper Content")]
         [SerializeField, TextArea(3, 10)] private string _text;
 
@@ -25,15 +30,30 @@ namespace EscapeWall.Items
         [Header("Writing Rotation")]
         [SerializeField] private Vector3 _writeRotationOffset;
 
-        [Header("Options")]
+        [Header("Inspect / Zoom Distance")]
+        [SerializeField] private float _minInspectDistance = 0.2f;
+        [SerializeField] private float _maxInspectDistance = 0.65f;
+        [SerializeField] private float _defaultInspectDistance = 0.35f;
+
+        [Header("Typing Options")]
+        [SerializeField] private bool _multiline = true;
+        [SerializeField] private int _maxCharacters = 0;
         [SerializeField] private bool _endWritingOnSubmit;
+        [SerializeField] private float _caretBlinkRate = 0.5f;
 
         [Header("Events")]
         public UnityEvent<string> OnTextChanged;
 
         private bool _isWriting;
+        private bool _countedAsWriting;
         private bool _canButtonInteract;
         private bool _boundClearListener;
+        private bool _subscribedKeyboardInput;
+        private TouchScreenKeyboard _touchKeyboard;
+        private int _writingStartFrame = -1;
+        private int _lastReturnFrame = -1;
+        private float _caretTimer;
+        private bool _caretVisible = true;
         private Canvas _worldCanvas;
         private GraphicRaycaster _graphicRaycaster;
 
@@ -48,6 +68,9 @@ namespace EscapeWall.Items
             base.Awake();
 
             CacheCanvasComponents();
+
+            if (_displayText != null)
+                _displayText.raycastTarget = false;
 
             if (_inputField != null)
             {
@@ -65,8 +88,75 @@ namespace EscapeWall.Items
             SetEditingUIState(false);
         }
 
+        private void Update()
+        {
+            if (!_isWriting)
+                return;
+
+            if (_touchKeyboard != null)
+            {
+                string kbText = _touchKeyboard.text ?? string.Empty;
+                if (_maxCharacters > 0 && kbText.Length > _maxCharacters)
+                    kbText = kbText.Substring(0, _maxCharacters);
+
+                if (kbText != _text)
+                {
+                    _text = kbText;
+                    SyncTextUI();
+                    OnTextChanged?.Invoke(_text);
+                }
+
+                if (_touchKeyboard.status == TouchScreenKeyboard.Status.Done
+                    || _touchKeyboard.status == TouchScreenKeyboard.Status.Canceled
+                    || _touchKeyboard.status == TouchScreenKeyboard.Status.LostFocus)
+                {
+                    bool submitted = _touchKeyboard.status == TouchScreenKeyboard.Status.Done;
+                    _touchKeyboard = null;
+
+                    if (submitted && _endWritingOnSubmit)
+                    {
+                        EndWriting();
+                        return;
+                    }
+                }
+            }
+
+            if (_inputField == null && _displayText != null)
+            {
+                _caretTimer += Time.deltaTime;
+                if (_caretTimer >= _caretBlinkRate)
+                {
+                    _caretTimer = 0f;
+                    _caretVisible = !_caretVisible;
+                    RefreshDisplayText();
+                }
+            }
+
+#if UNITY_EDITOR || UNITY_STANDALONE
+            if (Keyboard.current != null)
+            {
+                if (Keyboard.current.escapeKey.wasPressedThisFrame)
+                {
+                    EndWriting();
+                    return;
+                }
+
+                if (_inputField == null
+                    && Time.frameCount != _writingStartFrame
+                    && Time.frameCount != _lastReturnFrame
+                    && (Keyboard.current.enterKey.wasPressedThisFrame || Keyboard.current.numpadEnterKey.wasPressedThisFrame))
+                {
+                    HandleReturnPressed();
+                }
+            }
+#endif
+        }
+
         private void OnDestroy()
         {
+            StopDirectTyping();
+            SetWritingCounted(false);
+
             if (_inputField != null)
             {
                 _inputField.onValueChanged.RemoveListener(HandleInputValueChanged);
@@ -83,8 +173,11 @@ namespace EscapeWall.Items
                 return;
 
             _isWriting = false;
+            SetWritingCounted(false);
+            StopDirectTyping();
             _canButtonInteract = false;
             SetEditingUIState(false);
+            RefreshDisplayText();
 
             PlayerHand hand = GameManager.Instance != null && GameManager.Instance.Player != null
                 ? GameManager.Instance.Player.PlayerHand
@@ -106,7 +199,10 @@ namespace EscapeWall.Items
                     : null;
 
                 if (hand != null && hand.InHand == (IInteractable)this)
+                {
                     hand.SetCameraFacingRotationOffset(_writeRotationOffset);
+                    hand.UpdateHoldLockDistances(_minInspectDistance, _maxInspectDistance);
+                }
             }
         }
 
@@ -141,6 +237,10 @@ namespace EscapeWall.Items
                 return;
 
             _isWriting = true;
+            _writingStartFrame = Time.frameCount;
+            SetWritingCounted(true);
+            _caretTimer = 0f;
+            _caretVisible = true;
 
             PlayerHand hand = GameManager.Instance != null && GameManager.Instance.Player != null
                 ? GameManager.Instance.Player.PlayerHand
@@ -148,7 +248,7 @@ namespace EscapeWall.Items
 
             if (hand != null && hand.InHand == (IInteractable)this)
             {
-                hand.SetHoldLocked(true);
+                hand.SetHoldLocked(true, _minInspectDistance, _maxInspectDistance, _defaultInspectDistance);
                 hand.SetFaceCamera(true, _writeRotationOffset);
             }
 
@@ -159,6 +259,10 @@ namespace EscapeWall.Items
             {
                 _inputField.Select();
                 _inputField.ActivateInputField();
+            }
+            else
+            {
+                StartDirectTyping();
             }
         }
 
@@ -173,6 +277,8 @@ namespace EscapeWall.Items
                 _text = _inputField.text;
 
             _isWriting = false;
+            SetWritingCounted(false);
+            StopDirectTyping();
             SyncTextUI();
             SetEditingUIState(false);
 
@@ -197,19 +303,116 @@ namespace EscapeWall.Items
         public void SetText(string newText)
         {
             _text = newText ?? string.Empty;
+            if (_maxCharacters > 0 && _text.Length > _maxCharacters)
+                _text = _text.Substring(0, _maxCharacters);
+
             SyncTextUI();
             OnTextChanged?.Invoke(_text);
         }
 
         public void ClearText() => SetText(string.Empty);
 
+        private void StartDirectTyping()
+        {
+            if (EventSystem.current != null)
+                EventSystem.current.SetSelectedGameObject(null);
+
+            if (TouchScreenKeyboard.isSupported)
+            {
+                _touchKeyboard = TouchScreenKeyboard.Open(
+                    _text ?? string.Empty,
+                    TouchScreenKeyboardType.Default,
+                    autocorrection: false,
+                    multiline: _multiline
+                );
+
+                if (_touchKeyboard != null && _maxCharacters > 0)
+                    _touchKeyboard.characterLimit = _maxCharacters;
+            }
+            else if (!_subscribedKeyboardInput && Keyboard.current != null)
+            {
+                Keyboard.current.onTextInput += HandleKeyboardChar;
+                _subscribedKeyboardInput = true;
+            }
+        }
+
+        private void StopDirectTyping()
+        {
+            if (_touchKeyboard != null)
+            {
+                _touchKeyboard.active = false;
+                _touchKeyboard = null;
+            }
+
+            if (_subscribedKeyboardInput && Keyboard.current != null)
+                Keyboard.current.onTextInput -= HandleKeyboardChar;
+
+            _subscribedKeyboardInput = false;
+        }
+
+        private void HandleKeyboardChar(char c)
+        {
+            if (!_isWriting || Time.frameCount == _writingStartFrame)
+                return;
+
+            string current = _text ?? string.Empty;
+
+            if (c == '\b')
+            {
+                if (current.Length > 0)
+                    current = current.Substring(0, current.Length - 1);
+            }
+            else if (c == '\r' || c == '\n')
+            {
+                if (Time.frameCount != _lastReturnFrame)
+                    HandleReturnPressed();
+                return;
+            }
+            else if (!char.IsControl(c))
+            {
+                if (_maxCharacters <= 0 || current.Length < _maxCharacters)
+                    current += c;
+            }
+            else
+            {
+                return;
+            }
+
+            _text = current;
+            _caretTimer = 0f;
+            _caretVisible = true;
+            SyncTextUI();
+            OnTextChanged?.Invoke(_text);
+        }
+
+        private void HandleReturnPressed()
+        {
+            _lastReturnFrame = Time.frameCount;
+
+            if (_endWritingOnSubmit)
+            {
+                EndWriting();
+                return;
+            }
+
+            if (!_multiline)
+                return;
+
+            string current = _text ?? string.Empty;
+            if (_maxCharacters > 0 && current.Length >= _maxCharacters)
+                return;
+
+            _text = current + '\n';
+            _caretTimer = 0f;
+            _caretVisible = true;
+            SyncTextUI();
+            OnTextChanged?.Invoke(_text);
+        }
+
         private void HandleInputValueChanged(string value)
         {
             _text = value ?? string.Empty;
-
-            if (_displayText != null)
-                _displayText.text = _text;
-
+            RefreshDisplayText();
             OnTextChanged?.Invoke(_text);
         }
 
@@ -229,8 +432,17 @@ namespace EscapeWall.Items
             if (_inputField != null && _inputField.text != safeText)
                 _inputField.SetTextWithoutNotify(safeText);
 
-            if (_displayText != null)
-                _displayText.text = safeText;
+            RefreshDisplayText();
+        }
+
+        private void RefreshDisplayText()
+        {
+            if (_displayText == null)
+                return;
+
+            string safeText = _text ?? string.Empty;
+            bool showCaret = _isWriting && _inputField == null && _caretVisible;
+            _displayText.text = showCaret ? safeText + "|" : safeText;
         }
 
         private void SetEditingUIState(bool editing)
@@ -245,14 +457,25 @@ namespace EscapeWall.Items
                     _inputField.DeactivateInputField();
             }
 
-            if (_worldCanvas != null && editing && _worldCanvas.renderMode == RenderMode.WorldSpace && _worldCanvas.worldCamera == null
+            bool needsWorldCanvasInput = editing && (_inputField != null || _clearButton != null || _editUI != null);
+
+            if (_worldCanvas != null && needsWorldCanvasInput && _worldCanvas.renderMode == RenderMode.WorldSpace && _worldCanvas.worldCamera == null
                 && GameManager.Instance != null && GameManager.Instance.Player != null)
             {
                 _worldCanvas.worldCamera = GameManager.Instance.Player.Camera;
             }
 
             if (_graphicRaycaster != null && _worldCanvas != null && _worldCanvas.renderMode == RenderMode.WorldSpace)
-                _graphicRaycaster.enabled = editing;
+                _graphicRaycaster.enabled = needsWorldCanvasInput;
+        }
+
+        private void SetWritingCounted(bool counted)
+        {
+            if (_countedAsWriting == counted)
+                return;
+
+            _countedAsWriting = counted;
+            _activeWritingCount = Mathf.Max(0, _activeWritingCount + (counted ? 1 : -1));
         }
 
         private void CacheCanvasComponents()
@@ -261,7 +484,9 @@ namespace EscapeWall.Items
                 ? _editUI.transform
                 : _inputField != null
                     ? _inputField.transform
-                    : transform;
+                    : _displayText != null
+                        ? _displayText.transform
+                        : transform;
 
             _worldCanvas = searchRoot.GetComponentInParent<Canvas>(true);
             if (_worldCanvas == null)

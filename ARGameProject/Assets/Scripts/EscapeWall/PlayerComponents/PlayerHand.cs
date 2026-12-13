@@ -24,11 +24,20 @@ namespace EscapeWall.PlayerComponents
         public float maxGrabDistance = .5f;
         public float scrollSensitivity = .1f;
 
+        [Header("Inspect / Zoom Settings")]
+        public float pinchZoomSpeed = 1.0f;
+        public float scrollZoomSpeed = 0.05f;
+        [Range(0f, 0.5f)] public float lockedScreenOverscan = 0.25f;
+
         [SerializeField] private IInteractable _inHand;
         [SerializeField] private Rigidbody _rigidbody;
         private float _radius;
         private Vector3 _screenPosition;
         private bool _isHoldLocked;
+        private Vector2 _lockedScreenPosition;
+        private float _lockedDistance;
+        private float _lockedMinDistance;
+        private float _lockedMaxDistance;
         private bool _faceCamera;
         private Vector3 _cameraFacingRotationOffset;
 
@@ -68,9 +77,48 @@ namespace EscapeWall.PlayerComponents
             return true;
         }
 
-        public void SetHoldLocked(bool locked)
+        public void SetHoldLocked(bool locked, float minDistance = -1f, float maxDistance = -1f, float defaultDistance = -1f)
         {
             _isHoldLocked = locked;
+
+            if (locked)
+            {
+                _lockedMinDistance = minDistance > 0f ? minDistance : minGrabDistance;
+                _lockedMaxDistance = maxDistance > 0f
+                    ? Mathf.Max(maxDistance, _lockedMinDistance)
+                    : Mathf.Max(maxGrabDistance, _lockedMinDistance);
+
+                float startDistance = defaultDistance > 0f ? defaultDistance : grabDistance;
+                _lockedDistance = Mathf.Clamp(startDistance, _lockedMinDistance, _lockedMaxDistance);
+                _lockedScreenPosition = new Vector2(Screen.width * 0.5f, Screen.height * 0.5f);
+            }
+        }
+
+        public void UpdateHoldLockDistances(float minDistance, float maxDistance)
+        {
+            if (!_isHoldLocked) return;
+
+            _lockedMinDistance = Mathf.Max(0.05f, minDistance);
+            _lockedMaxDistance = Mathf.Max(_lockedMinDistance, maxDistance);
+            _lockedDistance = Mathf.Clamp(_lockedDistance, _lockedMinDistance, _lockedMaxDistance);
+        }
+
+        public void PanLockedScreenPosition(Vector2 screenDelta)
+        {
+            if (!_isHoldLocked) return;
+
+            float overscanX = Screen.width * lockedScreenOverscan;
+            float overscanY = Screen.height * lockedScreenOverscan;
+
+            _lockedScreenPosition.x = Mathf.Clamp(_lockedScreenPosition.x + screenDelta.x, -overscanX, Screen.width + overscanX);
+            _lockedScreenPosition.y = Mathf.Clamp(_lockedScreenPosition.y + screenDelta.y, -overscanY, Screen.height + overscanY);
+        }
+
+        public void AdjustLockedDistance(float distanceDelta)
+        {
+            if (!_isHoldLocked) return;
+
+            _lockedDistance = Mathf.Clamp(_lockedDistance + distanceDelta, _lockedMinDistance, _lockedMaxDistance);
         }
 
         public void SetFaceCamera(bool faceCamera, Vector3 rotationOffset = default)
@@ -104,11 +152,13 @@ namespace EscapeWall.PlayerComponents
             if (_rigidbody == null || _camera == null) return;
 
             Vector2 targetScreenPos = _isHoldLocked
-                ? new Vector2(Screen.width * 0.5f, Screen.height * 0.5f)
+                ? _lockedScreenPosition
                 : new Vector2(_screenPosition.x, _screenPosition.y + _radius * 2f);
 
+            float currentDistance = _isHoldLocked ? _lockedDistance : grabDistance;
+
             var ray = _camera.ScreenPointToRay(targetScreenPos);
-            Vector3 targetPosition = _camera.transform.position + (ray.direction * grabDistance);
+            Vector3 targetPosition = _camera.transform.position + (ray.direction * currentDistance);
             Vector3 directionToTarget = targetPosition - _rigidbody.transform.position;
             _rigidbody.linearVelocity = directionToTarget * hoverSpeed;
 

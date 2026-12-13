@@ -14,7 +14,7 @@ namespace EscapeWall.PlayerComponents
         [Header("UI Filtering")]
         [SerializeField] private bool _ignoreTouchesOverUI = true;
 
-#if UNITY_EDITOR
+#if UNITY_EDITOR || UNITY_STANDALONE
         private const int MouseFingerId = 0;
         private const int MouseTouchId = 0;
         private bool _mouseWasDown;
@@ -68,9 +68,7 @@ namespace EscapeWall.PlayerComponents
 
         private void Update()
         {
-#if UNITY_EDITOR
             HandleMouse();
-#endif
             HandleKeyboard();
         }
 
@@ -85,6 +83,9 @@ namespace EscapeWall.PlayerComponents
 
         private bool IsTypingInInputField()
         {
+            if (EscapeWall.Items.Paper.IsAnyPaperWriting)
+                return true;
+
             if (EventSystem.current == null || EventSystem.current.currentSelectedGameObject == null)
                 return false;
 
@@ -97,9 +98,6 @@ namespace EscapeWall.PlayerComponents
 
             return false;
         }
-#endif
-
-#if UNITY_EDITOR
         private void HandleMouse()
         {
             if (Mouse.current == null) return;

@@ -1,6 +1,7 @@
 using EscapeWall.PlayerComponents.Interaction;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace EscapeWall.PlayerComponents
 {
@@ -15,6 +16,10 @@ namespace EscapeWall.PlayerComponents
         [Header("Interaction Settings")]
         [SerializeField] private float _interactionDistance = 5f;
         [SerializeField] private LayerMask _layerMask;
+
+        private int _lastLockedFingerCount;
+        private Vector2 _lastGestureCenter;
+        private float _lastPinchDistance;
 
 
         public void Awake()
@@ -42,6 +47,87 @@ namespace EscapeWall.PlayerComponents
                 target = GetButtonIteract(new Vector3(Screen.width * .5f, Screen.height * .5f, 0f));
 
             _interactionManager.HoverInteract(target);
+
+            HandleLockedInspectGestures();
+        }
+
+        private void HandleLockedInspectGestures()
+        {
+            if (_playerHand == null || !_playerHand.IsHoldLocked || _inputHandler == null)
+            {
+                _lastLockedFingerCount = 0;
+                return;
+            }
+
+            var fingers = _inputHandler.ActiveFingers;
+            int count = fingers.Count;
+
+            if (count == 0)
+            {
+                _lastLockedFingerCount = 0;
+            }
+            else if (count == 1)
+            {
+                Vector2 pos = default;
+                foreach (var f in fingers.Values)
+                {
+                    pos = f.position;
+                    break;
+                }
+
+                if (_lastLockedFingerCount == 1)
+                {
+                    Vector2 dragDelta = pos - _lastGestureCenter;
+                    if (dragDelta.sqrMagnitude > 0f)
+                        _playerHand.PanLockedScreenPosition(dragDelta);
+                }
+
+                _lastGestureCenter = pos;
+                _lastLockedFingerCount = 1;
+            }
+            else
+            {
+                Vector2 p0 = default;
+                Vector2 p1 = default;
+                int index = 0;
+                foreach (var f in fingers.Values)
+                {
+                    if (index == 0) p0 = f.position;
+                    else if (index == 1) { p1 = f.position; break; }
+                    index++;
+                }
+
+                Vector2 center = (p0 + p1) * 0.5f;
+                float pinchDistance = Vector2.Distance(p0, p1);
+
+                if (_lastLockedFingerCount >= 2)
+                {
+                    Vector2 dragDelta = center - _lastGestureCenter;
+                    if (dragDelta.sqrMagnitude > 0f)
+                        _playerHand.PanLockedScreenPosition(dragDelta);
+
+                    float pinchDelta = pinchDistance - _lastPinchDistance;
+                    float screenRef = Mathf.Max(1f, Mathf.Min(Screen.width, Screen.height));
+                    if (!Mathf.Approximately(pinchDelta, 0f))
+                    {
+                        float distanceDelta = -(pinchDelta / screenRef) * _playerHand.pinchZoomSpeed;
+                        _playerHand.AdjustLockedDistance(distanceDelta);
+                    }
+                }
+
+                _lastGestureCenter = center;
+                _lastPinchDistance = pinchDistance;
+                _lastLockedFingerCount = 2;
+            }
+
+#if UNITY_EDITOR || UNITY_STANDALONE
+            if (Mouse.current != null)
+            {
+                float scrollY = Mouse.current.scroll.ReadValue().y;
+                if (!Mathf.Approximately(scrollY, 0f))
+                    _playerHand.AdjustLockedDistance(-Mathf.Sign(scrollY) * _playerHand.scrollZoomSpeed);
+            }
+#endif
         }
 
         private void OnEnable()
