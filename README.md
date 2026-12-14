@@ -6,8 +6,14 @@
 
 **Student ID:** 2413896  
 **Module:** MOD010308 Augmented Reality Development  
-**Version:** `0.5.1`  
+**Engine / Version:** Unity 6.3 LTS (6000.3.17f1)  
 **Stack:** Unity + AR Foundation `6.3.5` + ARCore `6.3.5` + URP + New Input System  
+**Programming Language:** C#  
+**Version:** `0.5.1`  
+
+**Final Release / Tag:** [v0.5.1](https://github.com/ARUNineOverZero//MOD010308/releases/tag/v0.5.1)    
+**Final Commit:** [FillThisIn](https://github.com/ARUNineOverZero//MOD010308/commit/FillThisIn)
+
 > **Overview:** *EscapeCube* is a two-player pass-and-play asymmetric AR escape room. Two players anchor a virtual cube inside a real-world room: one player operates inside the initial chamber while the second player is placed in the opposite chamber across a virtual dividing wall. Through verbal communication, passing physical objects through a hatch, and sharing clues, both players solve interconnected puzzles to escape.
 
 ## 1. Feature Checklist
