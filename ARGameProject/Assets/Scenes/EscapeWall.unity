@@ -6280,7 +6280,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 99005343}
         m_TargetAssemblyTypeName: EscapeCube.GameManager, Assembly-CSharp
-        m_MethodName: ReloadCurrentScene
+        m_MethodName: QuitGame
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
