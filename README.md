@@ -12,7 +12,7 @@
 **Version:** `0.5.5`  
 
 **Final Release / Tag:** [v0.5.5](https://github.com/ARUNineOverZero//MOD010308/releases/tag/v0.5.5)    
-**Final Commit:** [91681e61fac36b014c7278f175f417f7fb09f6a4](https://github.com/ARUNineOverZero//MOD010308/commit/91681e61fac36b014c7278f175f417f7fb09f6a4)
+**Final Commit:** [ff26b1128ae8e684b93639072fb42a9c3d983a89](https://github.com/ARUNineOverZero//MOD010308/commit/ff26b1128ae8e684b93639072fb42a9c3d983a89)
 
 > **Overview:** *EscapeCube* is a two-player pass-and-play asymmetric AR escape room. Two players anchor a virtual cube inside a real-world room: one player operates inside the initial chamber while the second player is placed in the opposite chamber across a virtual dividing wall. Through verbal communication, passing physical objects through a hatch, and sharing clues, both players solve interconnected puzzles to escape.
 
