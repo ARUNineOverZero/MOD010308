@@ -1,0 +1,5 @@
+H:/Uni/2027/MOD010308/ARGameProject/.utmp/RelWithDebInfo/di3u2k3t/arm64-v8a/CMakeFiles/edit_cache.dir
+H:/Uni/2027/MOD010308/ARGameProject/.utmp/RelWithDebInfo/di3u2k3t/arm64-v8a/CMakeFiles/rebuild_cache.dir
+H:/Uni/2027/MOD010308/ARGameProject/.utmp/RelWithDebInfo/di3u2k3t/arm64-v8a/GameActivity/CMakeFiles/game.dir
+H:/Uni/2027/MOD010308/ARGameProject/.utmp/RelWithDebInfo/di3u2k3t/arm64-v8a/GameActivity/CMakeFiles/edit_cache.dir
+H:/Uni/2027/MOD010308/ARGameProject/.utmp/RelWithDebInfo/di3u2k3t/arm64-v8a/GameActivity/CMakeFiles/rebuild_cache.dir

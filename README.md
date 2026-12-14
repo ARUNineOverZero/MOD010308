@@ -9,9 +9,9 @@
 **Engine / Version:** Unity 6.3 LTS (6000.3.17f1)  
 **Stack:** Unity + AR Foundation `6.3.5` + ARCore `6.3.5` + URP + New Input System  
 **Programming Language:** C#  
-**Version:** `0.5.1`  
+**Version:** `0.5.2`  
 
-**Final Release / Tag:** [v0.5.1](https://github.com/ARUNineOverZero//MOD010308/releases/tag/v0.5.1)    
+**Final Release / Tag:** [v0.5.2](https://github.com/ARUNineOverZero//MOD010308/releases/tag/v0.5.2)    
 **Final Commit:** [fillThisIn](https://github.com/ARUNineOverZero//MOD010308/commit/fillThisIn)
 
 > **Overview:** *EscapeCube* is a two-player pass-and-play asymmetric AR escape room. Two players anchor a virtual cube inside a real-world room: one player operates inside the initial chamber while the second player is placed in the opposite chamber across a virtual dividing wall. Through verbal communication, passing physical objects through a hatch, and sharing clues, both players solve interconnected puzzles to escape.
@@ -154,7 +154,7 @@ flowchart TD
 |---|---|---|---|
 | **LO1: AR Principles** | 20% | Plane scan → ground tap → 2-corner 3m×3m placement → anchored room traversal → side-of-wall swap | 6DoF SLAM (`ARSession`/`XROrigin`), `ARPlaneManager`, `ARRaycastManager` vs mathematical `Plane`, scan + `WorldRoot` `ARAnchor`s, `InverseTransformPoint`. Contrasts with superseded `PaperMarkerCapture` and single-point `TapToPlace`. |
 | **LO2: Opportunities & Challenges** | 20% | 1:1 room walk, peering through hatch, vacuum transfer, elevator descent, wall-clip safety lock & Reset Play Area | Addresses AR wall clipping, `ARAnchor` vs scripted motion, touchscreen throwing reliability, mobile shader compatibility, and room-swap `OnDisable` lifecycle guards; future work includes distance fade gradient, `ARSession.stateChanged` UI, and Cloud Anchors. |
-| **LO3: Implementation** | 35% | Complete end-to-end puzzle loop in `v0.5.1` | Modular namespaces (`EscapeCube.*`), `Player` mode switching, `IInteractable`/`IButtonInteractable` decoupling, `PlayerHand` physics/inspect lock, `UnityEvent` puzzle wiring, `ProceduralSoundGenerator`, and custom Editor preview tooling. |
+| **LO3: Implementation** | 35% | Complete end-to-end puzzle loop in `v0.5.2` | Modular namespaces (`EscapeCube.*`), `Player` mode switching, `IInteractable`/`IButtonInteractable` decoupling, `PlayerHand` physics/inspect lock, `UnityEvent` puzzle wiring, `ProceduralSoundGenerator`, and custom Editor preview tooling. |
 | **LO4: User-Centred Design** | 25% | Guided room setup, initial table key onboarding, room colour coding, pinch-zoom book reading, pass-and-play flow | Readability and ergonomics (0.25–0.7m book zoom), physical safety (3m×3m floor verification, passthrough on clip, natural arm breaks during pass-and-play), and iterative fixes logged in `Assets/Notes/AdamNotes.md` (with Note #10 tracked as next polish item). |
 
 ---

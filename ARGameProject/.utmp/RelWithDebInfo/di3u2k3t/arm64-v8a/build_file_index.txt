@@ -1,0 +1,2 @@
+H:\Uni\2027\MOD010308\ARGameProject\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\cpp\CMakeLists.txt
+H:\Uni\2027\MOD010308\ARGameProject\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\cpp\GameActivity\CMakeLists.txt
