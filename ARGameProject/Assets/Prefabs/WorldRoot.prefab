@@ -32,7 +32,6 @@ Transform:
   - {fileID: 8662994683671353710}
   - {fileID: 1054437190832140543}
   - {fileID: 197077458243875579}
-  - {fileID: 5695936091582578104}
   - {fileID: 8334370031141640836}
   m_Father: {fileID: 579551675974728143}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -361,6 +360,8 @@ Transform:
   m_Children:
   - {fileID: 1530808642132041107}
   - {fileID: 3355553616591142033}
+  - {fileID: 5695936091582578104}
+  - {fileID: 4699697138268921367}
   m_Father: {fileID: 579551675974728143}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &7118175469355317963
@@ -855,11 +856,11 @@ Transform:
   m_GameObject: {fileID: 2364881898121680486}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1.4062688, y: -3.2500181, z: -0.000000007450581}
+  m_LocalPosition: {x: 0.406255, y: -2.0625176, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2618629527978899220}
+  m_Father: {fileID: 6265526633025536111}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5159949494870627401
 MonoBehaviour:
@@ -2276,7 +2277,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3749914687543529764}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -2287,7 +2288,7 @@ Transform:
   - {fileID: 6164699020480361053}
   - {fileID: 6476800175541247377}
   - {fileID: 9026946512335908856}
-  m_Father: {fileID: 579551675974728143}
+  m_Father: {fileID: 6265526633025536111}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3776400598789717685
 GameObject:
@@ -4403,7 +4404,6 @@ Transform:
   - {fileID: 6457319906778447792}
   - {fileID: 2618629527978899220}
   - {fileID: 6265526633025536111}
-  - {fileID: 4699697138268921367}
   - {fileID: 3309936891215280952}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

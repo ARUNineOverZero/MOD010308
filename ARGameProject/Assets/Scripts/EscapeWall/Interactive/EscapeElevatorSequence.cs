@@ -2,6 +2,7 @@ using System.Collections;
 using EscapeWall.Audio;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.XR.ARFoundation;
 
 namespace EscapeWall.Interactive
 {
@@ -154,6 +155,7 @@ namespace EscapeWall.Interactive
                 yield return new WaitForSeconds(_startDelay);
 
             // Re-capture right before movement starts in case WorldRoot was positioned after Awake.
+            DetachWorldRootFromARAnchor();
             CaptureStartPositions();
 
             if (_disableCameraInsideLock
@@ -211,6 +213,20 @@ namespace EscapeWall.Interactive
             _isComplete = true;
             _sequenceCoroutine = null;
             OnEscapeComplete?.Invoke();
+        }
+
+        private void DetachWorldRootFromARAnchor()
+        {
+            if (GameManager.Instance == null || GameManager.Instance.WorldRoot == null)
+                return;
+
+            GameObject worldRoot = GameManager.Instance.WorldRoot;
+
+            if (worldRoot.TryGetComponent(out ARAnchor worldAnchor))
+                Destroy(worldAnchor);
+
+            if (_cameraOffset != null && worldRoot.transform.IsChildOf(_cameraOffset))
+                worldRoot.transform.SetParent(null, true);
         }
 
         private void ApplyDropOffset(float dropMeters)
