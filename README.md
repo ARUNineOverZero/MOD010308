@@ -9,9 +9,9 @@
 **Engine / Version:** Unity 6.3 LTS (6000.3.17f1)  
 **Stack:** Unity + AR Foundation `6.3.5` + ARCore `6.3.5` + URP + New Input System  
 **Programming Language:** C#  
-**Version:** `0.5.3`  
+**Version:** `0.5.4`  
 
-**Final Release / Tag:** [v0.5.3](https://github.com/ARUNineOverZero//MOD010308/releases/tag/v0.5.3)    
+**Final Release / Tag:** [v0.5.4](https://github.com/ARUNineOverZero//MOD010308/releases/tag/v0.5.4)    
 **Final Commit:** [91681e61fac36b014c7278f175f417f7fb09f6a4](https://github.com/ARUNineOverZero//MOD010308/commit/91681e61fac36b014c7278f175f417f7fb09f6a4)
 
 > **Overview:** *EscapeCube* is a two-player pass-and-play asymmetric AR escape room. Two players anchor a virtual cube inside a real-world room: one player operates inside the initial chamber while the second player is placed in the opposite chamber across a virtual dividing wall. Through verbal communication, passing physical objects through a hatch, and sharing clues, both players solve interconnected puzzles to escape.
@@ -154,7 +154,7 @@ flowchart TD
 |---|---|---|---|
 | **LO1: AR Principles** | 20% | Plane scan → ground tap → 2-corner 3m×3m placement → anchored room traversal → side-of-wall swap | 6DoF SLAM (`ARSession`/`XROrigin`), `ARPlaneManager`, `ARRaycastManager` vs mathematical `Plane`, scan + `WorldRoot` `ARAnchor`s, `InverseTransformPoint`. Contrasts with superseded `PaperMarkerCapture` and single-point `TapToPlace`. |
 | **LO2: Opportunities & Challenges** | 20% | 1:1 room walk, peering through hatch, vacuum transfer, elevator descent, wall-clip safety lock & Reset Play Area | Addresses AR wall clipping, `ARAnchor` vs scripted motion, touchscreen throwing reliability, mobile shader compatibility, and room-swap `OnDisable` lifecycle guards; future work includes distance fade gradient, `ARSession.stateChanged` UI, and Cloud Anchors. |
-| **LO3: Implementation** | 35% | Complete end-to-end puzzle loop in `v0.5.3` | Modular namespaces (`EscapeCube.*`), `Player` mode switching, `IInteractable`/`IButtonInteractable` decoupling, `PlayerHand` physics/inspect lock, `UnityEvent` puzzle wiring, `ProceduralSoundGenerator`, and custom Editor preview tooling. |
+| **LO3: Implementation** | 35% | Complete end-to-end puzzle loop in `v0.5.4` | Modular namespaces (`EscapeCube.*`), `Player` mode switching, `IInteractable`/`IButtonInteractable` decoupling, `PlayerHand` physics/inspect lock, `UnityEvent` puzzle wiring, `ProceduralSoundGenerator`, and custom Editor preview tooling. |
 | **LO4: User-Centred Design** | 25% | Guided room setup, initial table key onboarding, room colour coding, pinch-zoom book reading, pass-and-play flow | Readability and ergonomics (0.25–0.7m book zoom), physical safety (3m×3m floor verification, passthrough on clip, natural arm breaks during pass-and-play), and iterative fixes logged in `Assets/Notes/AdamNotes.md` (with Note #10 tracked as next polish item). |
 
 ---
@@ -164,3 +164,47 @@ flowchart TD
 - **On-device testing (Android / ARCore):** Launch in a well-lit area with a textured floor (~3m × 3m clear space). Follow the 4-stage placement prompt, then use **Reset Play Area** at any time to re-anchor `WorldRoot` without restarting the app.
 - **In-Editor simulation:** Open `ARGameProject/Assets/Scenes/EscapCube.unity` (or `EscapeWall.unity`) with Unity's **XR Simulation Environment** enabled. Desktop input supports mouse drag/scroll for inspecting books and `E` to trigger contextual `IButtonInteractable` actions (guarded when typing on `Paper`).
 - **Common tracking fallback:** If plane detection stalls on a uniform surface, point the device toward a textured floor area or tap **Reset Play Area** to clear scan anchors and restart `WallPlacerController`.
+
+Add this as a new section at the bottom of the document:
+
+---
+
+## 7. AI Tool Usage
+
+### Details
+**Tool:**  
+Gemini (Google)
+
+**Purpose:**  
+Assisted during Phase 2 collaborative development, including technical structure, implementation patterns, and generation of high-level flow diagrams (e.g., the system connection diagram in Section 2).
+
+**What was suggested:**  
+Feature breakdowns, puzzle interaction flows, defensive coding patterns (such as `OnDisable` guards and state preservation across room swaps), and Mermaid-style architecture diagrams.
+
+**What I changed / rejected:**  
+All generated code and diagrams were reviewed against the intended design and on-device behaviour. Diagrams were refined for accuracy against the actual class relationships. Code suggestions were integrated only after manual validation and hardware testing; several were adjusted or discarded where they conflicted with AR tracking or pass-and-play requirements.
+
+**How I validated the result:**  
+Compared diagrams and suggested patterns against the final class implementations, Unity Event wiring, and on-device test results recorded in development notes.
+
+---
+
+### Details
+**Tool:**  
+Grok (xAI)
+
+**Purpose:**  
+Used to summarise project information and help structure sections of this portfolio document from existing code, commits, and design notes.
+
+**What was suggested:**  
+Structured summaries of systems, feature checklists, class connection tables, and learning-outcome mappings.
+
+**What I changed / rejected:**  
+All output was cross-checked against the repository (including commit history and the `v0.5.4` tag). Wording was edited for accuracy and completeness; any claims that did not match the implemented code or tested behaviour were corrected or removed.
+
+**How I validated the result:**  
+Verified every referenced class, method, and feature against the source files in the final release commit and confirmed on-device behaviour where relevant.
+
+---
+
+**Note:** AI tools were used only for assistance with structure, summaries, diagrams, and drafting. No AI-generated code is presented as student-authored evidence for Learning Outcome 3. All implementation, integration, testing, and final technical decisions were performed and validated by the author.
