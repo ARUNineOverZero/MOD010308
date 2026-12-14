@@ -42,7 +42,7 @@
 - [x] **19. Multi-condition Sliding Door controller** — requires correct active wall side + closed hatches + key socket / weighted table conditions (`SlidingDoorController.cs`, `SlidingDoor.cs`).
 - [x] **20. Out-of-bounds item rescue** — automatically returns dropped/escaped items to their start position and zeroes velocity (`ReturnItemToPlayerTrigger.cs`, `PhysicalItem.ReturnToStart()`).
 - [x] **21. Runtime procedural spatial audio** — synthesises 10 3D SFX types (`Beep`, `Click`, `Swoosh`, `DoorSlide`, `HatchCreak`, `UnlockChime`, `ErrorBuzz`, `PageFlip`, `Hum`, `Pop`) at runtime with zero audio file bloat (`ProceduralSoundGenerator.cs`).
-- [x] **22. Escape Elevator Finale** — detaches `ARAnchor`, disables `ARCameraInsideLock`, smoothly lowers `XROrigin.CameraFloorOffsetObject` + kinematic floors into the underground exit, reveals exit UI, and quits cleanly (`EscapeElevatorSequence.cs`, `GameManager.QuitGame()`).
+- [x] **22. Escape Elevator Finale** — smoothly raises assigned transforms (e.g. roof/ceiling) upward over a configurable distance and duration, reveals/hides objects at start and completion, plays optional loop + arrival sounds, and fires events `EscapeElevatorSequence.cs`). No longer moves the XR Origin or camera.
 - [x] **23. Custom Unity Editor tooling** — `TransformAnimationDrawer`, `TransformAnimationPreview`, `SnapRectTransformAnchorsToBounds`, `PortableAndroidTools`.
 
 ---
