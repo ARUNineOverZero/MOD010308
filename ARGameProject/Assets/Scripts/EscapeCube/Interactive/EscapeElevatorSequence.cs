@@ -2,57 +2,49 @@ using System.Collections;
 using EscapeCube.Audio;
 using UnityEngine;
 using UnityEngine.Events;
-using UnityEngine.XR.ARFoundation;
 
 namespace EscapeCube.Interactive
 {
     public class EscapeElevatorSequence : MonoBehaviour
     {
-        [Header("Camera & Floor References")]
-        [Tooltip("XR Origin's Camera Offset transform. Auto-detected from GameManager.Instance.XrOrigin if left empty.")]
-        [SerializeField] private Transform _cameraOffset;
-        [Tooltip("Floor transform(s) that lower together with the camera.")]
-        [SerializeField] private Transform[] _loweringFloors;
+        [Header("Moving Objects (Roof, etc.)")]
+        [Tooltip("Transforms that will move upward (roof, ceiling pieces, etc.).")]
+        [SerializeField] private Transform[] _movingTransforms;
 
         [Header("Underground & World Reveal")]
-        [Tooltip("Underground area GameObject(s) shown the moment the floor starts lowering.")]
-        [SerializeField] private GameObject[] _undergroundObjectsToShow;
-        [Tooltip("Optional objects to hide when descent starts (e.g. floor cap, ReturnTriggers, ceiling).")]
+        [Tooltip("Objects shown when the movement starts (e.g. underground area).")]
+        [SerializeField] private GameObject[] _objectsToShowOnStart;
+        [Tooltip("Objects hidden when movement starts.")]
         [SerializeField] private GameObject[] _objectsToHideOnStart;
-        [Tooltip("Optional objects/UI to reveal once the descent completes (e.g. You Escaped UI, exit world props).")]
+        [Tooltip("Objects shown when movement finishes.")]
         [SerializeField] private GameObject[] _objectsToShowOnComplete;
-        [Tooltip("Optional objects to hide once the descent completes (e.g. upper room walls).")]
+        [Tooltip("Objects hidden when movement finishes.")]
         [SerializeField] private GameObject[] _objectsToHideOnComplete;
 
-        [Header("Descent Motion")]
+        [Header("Motion")]
         [SerializeField, Min(0f)] private float _startDelay = 0.5f;
-        [Tooltip("Total distance (in meters) the floor and camera lower downward.")]
-        [SerializeField, Min(0.1f)] private float _dropDistance = 3.5f;
-        [SerializeField, Min(0.1f)] private float _descentDuration = 6f;
-        [SerializeField] private AnimationCurve _descentCurve = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
-
-        [Header("Behavior Options")]
-        [Tooltip("Disables ARCameraInsideLock during the ending so passing through the floor never hides the world.")]
-        [SerializeField] private bool _disableCameraInsideLock = true;
-        [SerializeField] private bool _disablePlayerInteractionOnComplete = false;
-        [SerializeField] private bool _hideUndergroundOnAwake = true;
+        [Tooltip("Total distance the objects move (meters).")]
+        [SerializeField, Min(0.1f)] private float _moveDistance = 3.5f;
+        [SerializeField, Min(0.1f)] private float _duration = 6f;
+        [SerializeField] private AnimationCurve _curve = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
+        [Tooltip("Direction of movement. Default is up.")]
+        [SerializeField] private Vector3 _moveDirection = Vector3.up;
 
         [Header("Audio (Optional)")]
-        [SerializeField] private ProceduralSoundGenerator _descentLoopSound;
+        [SerializeField] private ProceduralSoundGenerator _loopSound;
         [SerializeField] private ProceduralSoundGenerator _arrivalSound;
 
         [Header("Events")]
-        public UnityEvent OnDescentStarted;
-        public UnityEvent<float> OnDescentProgress;
-        public UnityEvent OnEscapeComplete;
+        public UnityEvent OnMovementStarted;
+        public UnityEvent<float> OnMovementProgress;
+        public UnityEvent OnMovementComplete;
 
         private bool _hasStarted;
         private bool _isComplete;
         private Coroutine _sequenceCoroutine;
 
-        private Vector3 _cameraOffsetStartPos;
-        private Vector3[] _floorStartWorldPositions;
-        private Rigidbody[] _floorRigidbodies;
+        private Vector3[] _startPositions;
+        private Rigidbody[] _rigidbodies;
         private bool _capturedStartPositions;
 
         public bool HasStarted => _hasStarted;
@@ -60,54 +52,34 @@ namespace EscapeCube.Interactive
 
         private void Awake()
         {
-            if (_hideUndergroundOnAwake)
-            {
-                SetObjectsActive(_undergroundObjectsToShow, false);
-                SetObjectsActive(_objectsToShowOnComplete, false);
-            }
-        }
-
-        private void ResolveReferences()
-        {
-            if (_cameraOffset == null && GameManager.Instance != null && GameManager.Instance.XrOrigin != null)
-            {
-                GameObject offsetObj = GameManager.Instance.XrOrigin.CameraFloorOffsetObject;
-                if (offsetObj != null)
-                    _cameraOffset = offsetObj.transform;
-            }
+            SetObjectsActive(_objectsToShowOnStart, false);
+            SetObjectsActive(_objectsToShowOnComplete, false);
         }
 
         private void CaptureStartPositions()
         {
-            ResolveReferences();
+            int count = _movingTransforms != null ? _movingTransforms.Length : 0;
+            _startPositions = new Vector3[count];
+            _rigidbodies = new Rigidbody[count];
 
-            if (_cameraOffset != null)
-                _cameraOffsetStartPos = _cameraOffset.position;
-
-            int floorCount = _loweringFloors != null ? _loweringFloors.Length : 0;
-            _floorStartWorldPositions = new Vector3[floorCount];
-            _floorRigidbodies = new Rigidbody[floorCount];
-
-            for (int i = 0; i < floorCount; i++)
+            for (int i = 0; i < count; i++)
             {
-                Transform floor = _loweringFloors[i];
-                if (floor == null)
-                    continue;
+                Transform t = _movingTransforms[i];
+                if (t == null) continue;
 
-                _floorStartWorldPositions[i] = floor.position;
-                Rigidbody rb = floor.GetComponent<Rigidbody>();
+                _startPositions[i] = t.position;
+                Rigidbody rb = t.GetComponent<Rigidbody>();
                 if (rb != null && rb.isKinematic)
-                    _floorRigidbodies[i] = rb;
+                    _rigidbodies[i] = rb;
             }
 
             _capturedStartPositions = true;
         }
 
-        [ContextMenu("Start Escape Sequence")]
+        [ContextMenu("Start Sequence")]
         public void StartEscapeSequence()
         {
-            if (_hasStarted)
-                return;
+            if (_hasStarted) return;
 
             _hasStarted = true;
             _isComplete = false;
@@ -116,10 +88,10 @@ namespace EscapeCube.Interactive
             if (_sequenceCoroutine != null)
                 StopCoroutine(_sequenceCoroutine);
 
-            _sequenceCoroutine = StartCoroutine(EscapeRoutine());
+            _sequenceCoroutine = StartCoroutine(SequenceRoutine());
         }
 
-        [ContextMenu("Reset Escape Sequence")]
+        [ContextMenu("Reset Sequence")]
         public void ResetEscapeSequence()
         {
             if (_sequenceCoroutine != null)
@@ -128,73 +100,57 @@ namespace EscapeCube.Interactive
                 _sequenceCoroutine = null;
             }
 
-            if (_descentLoopSound != null)
-                _descentLoopSound.Stop();
+            if (_loopSound != null)
+                _loopSound.Stop();
 
             if (_capturedStartPositions)
-                ApplyDropOffset(0f);
+                ApplyOffset(0f);
 
-            SetObjectsActive(_undergroundObjectsToShow, false);
+            SetObjectsActive(_objectsToShowOnStart, false);
             SetObjectsActive(_objectsToShowOnComplete, false);
             SetObjectsActive(_objectsToHideOnStart, true);
             SetObjectsActive(_objectsToHideOnComplete, true);
-
-            if (GameManager.Instance != null && GameManager.Instance.Player != null)
-            {
-                if (_disablePlayerInteractionOnComplete && GameManager.Instance.Player.Controller != null)
-                    GameManager.Instance.Player.Controller.enabled = true;
-            }
 
             _hasStarted = false;
             _isComplete = false;
         }
 
-        private IEnumerator EscapeRoutine()
+        private IEnumerator SequenceRoutine()
         {
             if (_startDelay > 0f)
                 yield return new WaitForSeconds(_startDelay);
 
-            // Re-capture right before movement starts in case WorldRoot was positioned after Awake.
-            DetachWorldRootFromARAnchor();
             CaptureStartPositions();
 
-            if (_disableCameraInsideLock
-                && GameManager.Instance != null
-                && GameManager.Instance.Player != null
-                && GameManager.Instance.Player.ARCameraInsideLock != null)
-            {
-                GameManager.Instance.Player.ARCameraInsideLock.EndCapture();
-            }
-
             SetObjectsActive(_objectsToHideOnStart, false);
-            SetObjectsActive(_undergroundObjectsToShow, true);
+            SetObjectsActive(_objectsToShowOnStart, true);
 
-            if (_descentLoopSound != null)
-                _descentLoopSound.PlayLooping();
+            if (_loopSound != null)
+                _loopSound.PlayLooping();
 
-            OnDescentStarted?.Invoke();
-            OnDescentProgress?.Invoke(0f);
+            OnMovementStarted?.Invoke();
+            OnMovementProgress?.Invoke(0f);
 
             float elapsed = 0f;
-            while (elapsed < _descentDuration)
+            while (elapsed < _duration)
             {
                 elapsed += Time.deltaTime;
-                float rawT = Mathf.Clamp01(elapsed / _descentDuration);
-                float easedT = _descentCurve != null && _descentCurve.length > 0
-                    ? _descentCurve.Evaluate(rawT)
+                float rawT = Mathf.Clamp01(elapsed / _duration);
+                float easedT = _curve != null && _curve.length > 0
+                    ? _curve.Evaluate(rawT)
                     : rawT;
 
-                ApplyDropOffset(easedT * _dropDistance);
-                OnDescentProgress?.Invoke(rawT);
+                ApplyOffset(easedT * _moveDistance);
+                OnMovementProgress?.Invoke(rawT);
 
                 yield return null;
             }
 
-            ApplyDropOffset(_dropDistance);
-            OnDescentProgress?.Invoke(1f);
+            ApplyOffset(_moveDistance);
+            OnMovementProgress?.Invoke(1f);
 
-            if (_descentLoopSound != null)
-                _descentLoopSound.Stop();
+            if (_loopSound != null)
+                _loopSound.Stop();
 
             if (_arrivalSound != null)
                 _arrivalSound.Play();
@@ -202,62 +158,35 @@ namespace EscapeCube.Interactive
             SetObjectsActive(_objectsToHideOnComplete, false);
             SetObjectsActive(_objectsToShowOnComplete, true);
 
-            if (_disablePlayerInteractionOnComplete
-                && GameManager.Instance != null
-                && GameManager.Instance.Player != null
-                && GameManager.Instance.Player.Controller != null)
-            {
-                GameManager.Instance.Player.Controller.enabled = false;
-            }
-
             _isComplete = true;
             _sequenceCoroutine = null;
-            OnEscapeComplete?.Invoke();
+            OnMovementComplete?.Invoke();
         }
 
-        private void DetachWorldRootFromARAnchor()
+        private void ApplyOffset(float distance)
         {
-            if (GameManager.Instance == null || GameManager.Instance.WorldRoot == null)
+            if (_movingTransforms == null || _startPositions == null)
                 return;
 
-            GameObject worldRoot = GameManager.Instance.WorldRoot;
+            Vector3 offset = _moveDirection.normalized * distance;
 
-            if (worldRoot.TryGetComponent(out ARAnchor worldAnchor))
-                Destroy(worldAnchor);
-
-            if (_cameraOffset != null && worldRoot.transform.IsChildOf(_cameraOffset))
-                worldRoot.transform.SetParent(null, true);
-        }
-
-        private void ApplyDropOffset(float dropMeters)
-        {
-            Vector3 offset = Vector3.down * dropMeters;
-
-            if (_cameraOffset != null)
-                _cameraOffset.position = _cameraOffsetStartPos + offset;
-
-            if (_loweringFloors == null || _floorStartWorldPositions == null)
-                return;
-
-            for (int i = 0; i < _loweringFloors.Length; i++)
+            for (int i = 0; i < _movingTransforms.Length; i++)
             {
-                Transform floor = _loweringFloors[i];
-                if (floor == null)
-                    continue;
+                Transform t = _movingTransforms[i];
+                if (t == null) continue;
 
-                Vector3 targetPos = _floorStartWorldPositions[i] + offset;
+                Vector3 targetPos = _startPositions[i] + offset;
 
-                if (_floorRigidbodies != null && i < _floorRigidbodies.Length && _floorRigidbodies[i] != null)
-                    _floorRigidbodies[i].MovePosition(targetPos);
+                if (_rigidbodies != null && i < _rigidbodies.Length && _rigidbodies[i] != null)
+                    _rigidbodies[i].MovePosition(targetPos);
                 else
-                    floor.position = targetPos;
+                    t.position = targetPos;
             }
         }
 
         private static void SetObjectsActive(GameObject[] objects, bool active)
         {
-            if (objects == null)
-                return;
+            if (objects == null) return;
 
             foreach (GameObject obj in objects)
             {
