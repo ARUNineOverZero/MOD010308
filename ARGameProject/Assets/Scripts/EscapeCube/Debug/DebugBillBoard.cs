@@ -1,8 +1,8 @@
-using EscapeWall;
+using EscapeCube;
 using TMPro;
 using UnityEngine;
 
-namespace EscapeWallDebug
+namespace EscapeCubeDebug
 {
     public class DebugBillBoard : MonoBehaviour
     {

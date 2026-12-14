@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.Events;
 
-namespace EscapeWall.PlayerComponents.Interaction
+namespace EscapeCube.PlayerComponents.Interaction
 {
     public interface IInteractable 
     {

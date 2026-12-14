@@ -2,7 +2,7 @@ using System;
 using TMPro;
 using UnityEngine;
 
-namespace EscapeWall.PlayerComponents.Interaction
+namespace EscapeCube.PlayerComponents.Interaction
 {
     public class InteractionManager : MonoBehaviour
     {

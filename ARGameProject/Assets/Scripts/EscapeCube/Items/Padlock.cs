@@ -1,9 +1,9 @@
 using System.Collections;
-using EscapeWall.PlayerComponents.Interaction;
+using EscapeCube.PlayerComponents.Interaction;
 using UnityEngine;
 using UnityEngine.Events;
 
-namespace EscapeWall.Items
+namespace EscapeCube.Items
 {
     public class Padlock : MonoBehaviour
     {

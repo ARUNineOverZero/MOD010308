@@ -742,7 +742,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4d11026766c5d9442b4c1f6d7e04166a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Interactive.MorseMachine
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.Interactive.MorseMachine
   _dotButton: {fileID: 8381577032292787874}
   _dashButton: {fileID: 2459086888975848759}
   _entries:
@@ -769,7 +769,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 246792533591692837}
-        m_TargetAssemblyTypeName: EscapeWall.Animation.LocalTransformTweener, Assembly-CSharp
+        m_TargetAssemblyTypeName: EscapeCube.Animation.LocalTransformTweener, Assembly-CSharp
         m_MethodName: AnimateToB
         m_Mode: 1
         m_Arguments:
@@ -1148,7 +1148,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 07e37ad40a0ed3f4982d925c86e7800f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Animation.LocalTransformTweener
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.Animation.LocalTransformTweener
   _target: {fileID: 429621497987944973}
   _positionA:
     localPosition: {x: -0.044596195, y: -0.060058594, z: -0.044053793}
@@ -1728,7 +1728,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 01376b91368e90a44aa1fc73c6f99abf, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Interactive.IndicatorLight
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.Interactive.IndicatorLight
 --- !u!1001 &1102864049992381647
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1821,7 +1821,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 01376b91368e90a44aa1fc73c6f99abf, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Interactive.IndicatorLight
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.Interactive.IndicatorLight
 --- !u!1001 &1811349576756601043
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1901,7 +1901,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c18b4392adb2ef94fa051a0c19af5784, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Interactive.PressableButton
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.Interactive.PressableButton
 --- !u!4 &7417571562968833776 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 9210906729857580579, guid: 325461d4071d6fe4da5d43d25d53eaf8, type: 3}
@@ -1999,7 +1999,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 01376b91368e90a44aa1fc73c6f99abf, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Interactive.IndicatorLight
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.Interactive.IndicatorLight
 --- !u!1001 &4023198725956821397
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2092,7 +2092,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 01376b91368e90a44aa1fc73c6f99abf, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Interactive.IndicatorLight
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.Interactive.IndicatorLight
 --- !u!1001 &4745195047363559282
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2180,7 +2180,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 01376b91368e90a44aa1fc73c6f99abf, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Interactive.IndicatorLight
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.Interactive.IndicatorLight
 --- !u!4 &8639737601521921086 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3908229834454635340, guid: f38290cac3dd0b34a8d19b07da94922c, type: 3}
@@ -2266,4 +2266,4 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c18b4392adb2ef94fa051a0c19af5784, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Interactive.PressableButton
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.Interactive.PressableButton

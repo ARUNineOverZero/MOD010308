@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace EscapeWall
+namespace EscapeCube
 {
     public struct SquareArea
     {

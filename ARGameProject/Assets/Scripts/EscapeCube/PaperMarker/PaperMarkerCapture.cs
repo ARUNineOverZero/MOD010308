@@ -5,7 +5,7 @@ using UnityEngine.XR.ARSubsystems;
 using Unity.Collections;
 
 
-namespace EscapeWall.PaperMarker
+namespace EscapeCube.PaperMarker
 {
     public class PaperMarkerCapture : MonoBehaviour
 {

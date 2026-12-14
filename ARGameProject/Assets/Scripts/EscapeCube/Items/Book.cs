@@ -1,11 +1,11 @@
 using System.Collections;
-using EscapeWall.PlayerComponents;
-using EscapeWall.PlayerComponents.Interaction;
+using EscapeCube.PlayerComponents;
+using EscapeCube.PlayerComponents.Interaction;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace EscapeWall.Items
+namespace EscapeCube.Items
 {
     public class Book : PhysicalItem, IButtonInteractable
     {

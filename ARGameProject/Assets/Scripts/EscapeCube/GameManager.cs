@@ -1,4 +1,4 @@
-using EscapeWall.PlayerComponents.Interaction;
+using EscapeCube.PlayerComponents.Interaction;
 using Unity.VisualScripting;
 using Unity.XR.CoreUtils;
 using UnityEngine;
@@ -6,7 +6,7 @@ using UnityEngine.Events;
 using UnityEngine.SceneManagement;
 using UnityEngine.XR.ARFoundation;
 
-namespace EscapeWall
+namespace EscapeCube
 {
     public class GameManager : MonoBehaviour
     {

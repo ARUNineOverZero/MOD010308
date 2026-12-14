@@ -1,10 +1,10 @@
 using System;
 using System.Collections;
-using EscapeWall.Audio;
+using EscapeCube.Audio;
 using UnityEngine;
 using UnityEngine.Events;
 
-namespace EscapeWall.Animation
+namespace EscapeCube.Animation
 {
     public class LocalTransformTweener : MonoBehaviour
     {

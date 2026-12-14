@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
 
-namespace EscapeWall.Items
+namespace EscapeCube.Items
 {
     public class MorseLight : MonoBehaviour
     {
@@ -36,6 +36,7 @@ namespace EscapeWall.Items
         private Coroutine _blinkCoroutine;
         private string _currentMorse;
         private bool _isPlaying;
+        private bool _isStopped;
         private bool _isOn;
 
         private MaterialPropertyBlock _propBlock;
@@ -72,7 +73,7 @@ namespace EscapeWall.Items
                 _toneSource = GetComponent<MorseToneSource>();
 
             _propBlock = new MaterialPropertyBlock();
-            _isOn = _startOn;
+            _isOn = !_isStopped && _startOn;
             SetLight(_isOn);
         }
 
@@ -80,11 +81,16 @@ namespace EscapeWall.Items
         {
             SetLight(_isOn);
 
-            if (_playOnStart && !string.IsNullOrWhiteSpace(_message))
+            if (_isStopped)
+                return;
+
+            if (!string.IsNullOrEmpty(_currentMorse))
+                StartPlayback();
+            else if (_playOnStart && !string.IsNullOrWhiteSpace(_message))
                 PlayText(_message);
         }
 
-        private void OnDisable() => Stop();
+        private void OnDisable() => PausePlayback();
 
         public void PlayText(string text)
         {
@@ -95,13 +101,33 @@ namespace EscapeWall.Items
 
         public void PlayMorse(string morse)
         {
-            Stop();
+            PausePlayback();
+            _isStopped = false;
             _currentMorse = morse;
+
+            if (isActiveAndEnabled)
+                StartPlayback();
+        }
+
+        public void Stop()
+        {
+            _isStopped = true;
+            PausePlayback();
+        }
+
+        private void StartPlayback()
+        {
+            if (_blinkCoroutine != null)
+            {
+                StopCoroutine(_blinkCoroutine);
+                _blinkCoroutine = null;
+            }
+
             _isPlaying = true;
             _blinkCoroutine = StartCoroutine(BlinkMorseLoop());
         }
 
-        public void Stop()
+        private void PausePlayback()
         {
             _isPlaying = false;
 

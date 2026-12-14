@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.Events;
 
-namespace EscapeWall.Interactive
+namespace EscapeCube.Interactive
 {
     [Flags]
     public enum LeverLightMask

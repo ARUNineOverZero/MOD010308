@@ -1,10 +1,10 @@
 using System;
 using System.Collections;
-using EscapeWall.Items;
+using EscapeCube.Items;
 using UnityEngine;
 using UnityEngine.Events;
 
-namespace EscapeWall.Interactive
+namespace EscapeCube.Interactive
 {
     public class WallKeySocket : MonoBehaviour
     {
@@ -105,7 +105,7 @@ namespace EscapeWall.Interactive
                     GameManager.Instance.Player.PlayerHand.Drop(key);
 
                 if (GameManager.Instance.Player.InteractionManager != null
-                    && GameManager.Instance.Player.InteractionManager.CurrentInteraction == (EscapeWall.PlayerComponents.Interaction.IInteractable)key)
+                    && GameManager.Instance.Player.InteractionManager.CurrentInteraction == (EscapeCube.PlayerComponents.Interaction.IInteractable)key)
                 {
                     GameManager.Instance.Player.InteractionManager.EndInteraction();
                 }

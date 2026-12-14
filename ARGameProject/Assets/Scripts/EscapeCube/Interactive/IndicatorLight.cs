@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace EscapeWall.Interactive
+namespace EscapeCube.Interactive
 {
     public enum IndicatorLightState
     {

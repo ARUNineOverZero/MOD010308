@@ -124,5 +124,5 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4fa8e396914b19541a2432ed32e94bb0, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.TapToMove
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.TapToMove
   speed: 1

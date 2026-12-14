@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.Events;
 
-namespace EscapeWall
+namespace EscapeCube
 {
     public class TheWall : MonoBehaviour
     {

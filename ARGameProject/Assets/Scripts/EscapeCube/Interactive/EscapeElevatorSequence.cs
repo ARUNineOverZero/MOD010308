@@ -1,10 +1,10 @@
 using System.Collections;
-using EscapeWall.Audio;
+using EscapeCube.Audio;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.XR.ARFoundation;
 
-namespace EscapeWall.Interactive
+namespace EscapeCube.Interactive
 {
     public class EscapeElevatorSequence : MonoBehaviour
     {

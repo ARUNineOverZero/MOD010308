@@ -1,7 +1,7 @@
-# EscapeWall — Assessment Demonstration Guide & Talking Points
+# EscapeCube — Assessment Demonstration Guide & Talking Points
 
 > **Module:** MOD010308 Augmented Reality Development  
-> **Project:** EscapeWall (`com.ARUNineOverZero.EscapeWall`, `bundleVersion: 0.4.0`)  
+> **Project:** EscapeCube (`productName: EscapeCube`, `bundleVersion: 0.4.0`)  
 > **Target Engine / SDK:** Unity + AR Foundation `6.3.5` + ARCore `6.3.5` + URP + New Input System  
 > **Purpose:** Use this on a second screen or printed out during your demonstration. Remember: **it is not a presentation** — *show* each feature working on device first, *explain* how/why briefly, and point to where it lives in the repo.
 
@@ -14,7 +14,7 @@
 - [ ] **Repository root `README.md`:** There is currently no root `README.md` in the repository — consider adding one (or adapting the feature list and architecture sections below) before tagging so the marker can find every feature easily when checking your repo afterwards.
 - [ ] **Device ready:** Charged, cool, **Do Not Disturb ON**, background apps closed, APK built from the tagged commit installed and tested. (Bring a second device if you support both phone and tablet.)
 - [ ] **Room scouted:** Needs good lighting, a visually textured floor (avoid glossy/blank surfaces), and at least **3m × 3m** of clear space (`WallPlacerController._minSize = 3f`).
-- [ ] **Fallback ready:** Unity open with `EscapeWall.unity` and the **XR Simulation Environment** (`com.unity.xr-content.xr-sim-environments`) practice room working, key scripts open in your IDE, plus a short phone screen recording as insurance.
+- [ ] **Fallback ready:** Unity open with `EscapCube.unity` and the **XR Simulation Environment** (`com.unity.xr-content.xr-sim-environments`) practice room working, key scripts open in your IDE, plus a short phone screen recording as insurance.
 - [ ] **Canvas submission items (by 14 Dec 2026 at 14:00):**
   1. Repository access (kept open through marking and moderation)
   2. Playable build (APK) matching the demonstrated tag (use **only your Student ID** in identifying filenames)
@@ -184,4 +184,4 @@ Mark any of these that aren't yet written up in a repo `README.md`:
 
 1. **Narrate the cause accurately:** e.g. *"ARCore lost floor features on this glossy/plain patch — that's why our setup requires 4 spaced scan anchors before placing."* Accurate diagnosis earns **LO2** marks.
 2. **Use your built-in recovery:** Tap **Reset Play Area**, move to a better-lit/textured floor spot, or restart the app.
-3. **Switch smoothly to fallback:** Open `EscapeWall.unity` in the Unity **XR Simulation Environment** practice room (or play your short device screen recording) and keep walking through your feature list and code.
+3. **Switch smoothly to fallback:** Open `EscapCube.unity` in the Unity **XR Simulation Environment** practice room (or play your short device screen recording) and keep walking through your feature list and code.

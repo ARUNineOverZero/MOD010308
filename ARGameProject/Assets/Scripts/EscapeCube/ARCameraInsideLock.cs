@@ -1,7 +1,7 @@
 using System.Linq;
 using UnityEngine;
 
-namespace EscapeWall
+namespace EscapeCube
 {
     public class ARCameraInsideLock : MonoBehaviour
     {

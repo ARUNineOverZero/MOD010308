@@ -1,4 +1,4 @@
-namespace EscapeWall.Items
+namespace EscapeCube.Items
 {
     using UnityEngine;
 

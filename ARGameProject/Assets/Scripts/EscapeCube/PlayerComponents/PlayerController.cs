@@ -1,9 +1,9 @@
-using EscapeWall.PlayerComponents.Interaction;
+using EscapeCube.PlayerComponents.Interaction;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace EscapeWall.PlayerComponents
+namespace EscapeCube.PlayerComponents
 {
     public class PlayerController : MonoBehaviour
     {

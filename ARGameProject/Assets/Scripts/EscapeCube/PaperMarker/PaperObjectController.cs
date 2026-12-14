@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.XR.ARFoundation;
 using UnityEngine.XR.ARSubsystems;
 
-namespace EscapeWall.PaperMarker
+namespace EscapeCube.PaperMarker
 {
     public class PaperObjectController : MonoBehaviour
     {

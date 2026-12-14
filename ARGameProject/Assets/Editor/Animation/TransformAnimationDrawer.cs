@@ -1,9 +1,9 @@
 using System.Collections.Generic;
-using EscapeWall.Items;
+using EscapeCube.Items;
 using UnityEditor;
 using UnityEngine;
 
-namespace EscapeWallEditor.Animation
+namespace EscapeCubeEditor.Animation
 {
     [CustomPropertyDrawer(typeof(TransformAnimation))]
     public class TransformAnimationDrawer : PropertyDrawer

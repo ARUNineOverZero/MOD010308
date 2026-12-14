@@ -1,7 +1,7 @@
-using EscapeWall.PlayerComponents.Interaction;
+using EscapeCube.PlayerComponents.Interaction;
 using UnityEngine;
 
-namespace EscapeWall
+namespace EscapeCube
 {
     public class ReturnItemToPlayerTrigger : MonoBehaviour
     {

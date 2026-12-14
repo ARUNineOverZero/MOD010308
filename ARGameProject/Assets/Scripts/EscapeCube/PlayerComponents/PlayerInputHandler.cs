@@ -7,7 +7,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.EnhancedTouch;
 using Touch = UnityEngine.InputSystem.EnhancedTouch.Touch;
 
-namespace EscapeWall.PlayerComponents
+namespace EscapeCube.PlayerComponents
 {
     public class PlayerInputHandler : MonoBehaviour
     {
@@ -83,7 +83,7 @@ namespace EscapeWall.PlayerComponents
 
         private bool IsTypingInInputField()
         {
-            if (EscapeWall.Items.Paper.IsAnyPaperWriting)
+            if (EscapeCube.Items.Paper.IsAnyPaperWriting)
                 return true;
 
             if (EventSystem.current == null || EventSystem.current.currentSelectedGameObject == null)

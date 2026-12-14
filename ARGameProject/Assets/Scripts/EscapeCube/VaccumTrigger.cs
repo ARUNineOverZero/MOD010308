@@ -1,10 +1,10 @@
 using System.Collections.Generic;
-using EscapeWall.Items;
-using EscapeWall.PlayerComponents.Interaction;
+using EscapeCube.Items;
+using EscapeCube.PlayerComponents.Interaction;
 using UnityEngine;
 using UnityEngine.Animations;
 
-namespace EscapeWall
+namespace EscapeCube
 {
     public class VaccumTrigger : MonoBehaviour
     {

@@ -1,10 +1,10 @@
 using System.Collections.Generic;
-using EscapeWall.Items;
+using EscapeCube.Items;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
-namespace EscapeWallEditor.Animation
+namespace EscapeCubeEditor.Animation
 {
     [InitializeOnLoad]
     public static class TransformAnimationPreview

@@ -35384,7 +35384,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: be87e2c2b9119644a970e4e0b34fc85a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Interactive.PullLever
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.Interactive.PullLever
   _handle: {fileID: 5960295855753718820}
   _restLocalPosition: {x: 0, y: 0, z: 0}
   _restLocalEulerAngles: {x: 0, y: 0, z: 0}
@@ -35512,7 +35512,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 98fee5d1a3e5b3b4bad6bdd08d511680, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Audio.ProceduralSoundGenerator
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.Audio.ProceduralSoundGenerator
   _sound:
     name: Sound
     soundType: 2
@@ -35543,7 +35543,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 98fee5d1a3e5b3b4bad6bdd08d511680, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Audio.ProceduralSoundGenerator
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.Audio.ProceduralSoundGenerator
   _sound:
     name: Sound
     soundType: 2

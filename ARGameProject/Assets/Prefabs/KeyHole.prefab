@@ -48,7 +48,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: eac353e723b150f4691a62aee67a6d42, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Interactive.WallKeySocket
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.Interactive.WallKeySocket
   _keyId: -1
   _keyAnchor: {fileID: 1979447701287264415}
   _incorrectCooldown: 1

@@ -1,6 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
-using EscapeWall.PlayerComponents;
+using EscapeCube.PlayerComponents;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
@@ -8,7 +8,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.XR.ARFoundation;
 using UnityEngine.XR.ARSubsystems;
 
-namespace EscapeWall.WallPlacer
+namespace EscapeCube.WallPlacer
 {
     public class WallPlacerController : MonoBehaviour
     {

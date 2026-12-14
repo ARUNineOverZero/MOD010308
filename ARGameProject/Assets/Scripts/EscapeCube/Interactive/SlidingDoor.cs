@@ -1,8 +1,8 @@
 using System.Collections;
-using EscapeWall.Audio;
+using EscapeCube.Audio;
 using UnityEngine;
 
-namespace EscapeWall.Interactive
+namespace EscapeCube.Interactive
 {
     public class SlidingDoor : MonoBehaviour
     {

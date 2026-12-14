@@ -1,11 +1,11 @@
 using System;
 using System.Collections;
-using EscapeWall.Audio;
-using EscapeWall.PlayerComponents.Interaction;
+using EscapeCube.Audio;
+using EscapeCube.PlayerComponents.Interaction;
 using UnityEngine;
 using UnityEngine.Events;
 
-namespace EscapeWall.Interactive
+namespace EscapeCube.Interactive
 {
     public class PullLever : MonoBehaviour, IInteractable
     {

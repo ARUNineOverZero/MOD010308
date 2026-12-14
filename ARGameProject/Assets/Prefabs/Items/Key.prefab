@@ -1870,7 +1870,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 767b19b7fbecf8c499a32b10f2121c7d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Items.Key
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.Items.Key
   _rigidbody: {fileID: 7103655989251593195}
   _id: -1
   _color: {r: 1, g: 1, b: 1, a: 1}

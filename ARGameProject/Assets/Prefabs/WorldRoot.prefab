@@ -79,7 +79,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a89ef16299c7e73488f92750db5bb320, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Debug.FaceCamera
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.Debug.FaceCamera
   _camera: {fileID: 0}
   _yRotationOnly: 1
   _text: {fileID: 3848854708168929317}
@@ -698,7 +698,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 65006e05234c1904a908051e1f17ca37, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Interactive.EscapeElevatorSequence
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.Interactive.EscapeElevatorSequence
   _cameraOffset: {fileID: 0}
   _loweringFloors:
   - {fileID: 6265526633025536111}
@@ -856,7 +856,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 98fee5d1a3e5b3b4bad6bdd08d511680, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Audio.ProceduralSoundGenerator
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.Audio.ProceduralSoundGenerator
   _sound:
     name: Sound
     soundType: 8
@@ -1385,7 +1385,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c687e8fc404b4844997315f63f904b55, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Interactive.SlidingDoor
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.Interactive.SlidingDoor
   _closePosition: {x: 0.40625507, y: 0.0000014305115, z: 0}
   _openPosition: {x: 0.406255, y: -2.0625176, z: 0}
   _speed: 8
@@ -1499,7 +1499,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 98fee5d1a3e5b3b4bad6bdd08d511680, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Audio.ProceduralSoundGenerator
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.Audio.ProceduralSoundGenerator
   _sound:
     name: Sound
     soundType: 2
@@ -1530,7 +1530,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d9af245f8f5c46941811e160efe666e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Interactive.SlidingDoorController
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.Interactive.SlidingDoorController
   _slidingDoor: {fileID: 1031039323871279052}
   _requiredSide: 2
   _hatches:
@@ -1557,7 +1557,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d9af245f8f5c46941811e160efe666e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Interactive.SlidingDoorController
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.Interactive.SlidingDoorController
   _slidingDoor: {fileID: 1031039323871279052}
   _requiredSide: 1
   _hatches:
@@ -1620,7 +1620,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dee588895e162394da357a99793caae7, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.WallSide
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.WallSide
 --- !u!1 &2659499656859100145
 GameObject:
   m_ObjectHideFlags: 0
@@ -1686,7 +1686,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d727e642cdff580469432b8fa7bf09b1, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.ReturnItemToPlayerTrigger
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.ReturnItemToPlayerTrigger
 --- !u!1 &2694866438635602959
 GameObject:
   m_ObjectHideFlags: 0
@@ -1752,7 +1752,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 224802ddb55565a46897d027195f9aea, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.CameraEnterTrigger
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.CameraEnterTrigger
   _player1Transform: {fileID: 2773988426202102074}
   _player2Transform: {fileID: 3355553616591142033}
   _playerTransform: {fileID: 0}
@@ -1761,7 +1761,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 242441220937312468}
-        m_TargetAssemblyTypeName: EscapeWall.WallHatch, Assembly-CSharp
+        m_TargetAssemblyTypeName: EscapeCube.WallHatch, Assembly-CSharp
         m_MethodName: PreventClose
         m_Mode: 1
         m_Arguments:
@@ -1773,7 +1773,7 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
       - m_Target: {fileID: 7244546793473068209}
-        m_TargetAssemblyTypeName: EscapeWall.WallHatch, Assembly-CSharp
+        m_TargetAssemblyTypeName: EscapeCube.WallHatch, Assembly-CSharp
         m_MethodName: PreventClose
         m_Mode: 1
         m_Arguments:
@@ -1788,7 +1788,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 242441220937312468}
-        m_TargetAssemblyTypeName: EscapeWall.WallHatch, Assembly-CSharp
+        m_TargetAssemblyTypeName: EscapeCube.WallHatch, Assembly-CSharp
         m_MethodName: AllowClose
         m_Mode: 1
         m_Arguments:
@@ -1800,7 +1800,7 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
       - m_Target: {fileID: 7244546793473068209}
-        m_TargetAssemblyTypeName: EscapeWall.WallHatch, Assembly-CSharp
+        m_TargetAssemblyTypeName: EscapeCube.WallHatch, Assembly-CSharp
         m_MethodName: AllowClose
         m_Mode: 1
         m_Arguments:
@@ -1886,7 +1886,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 099109a1a13e1094681591eddd022193, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Interactive.WeightedTable
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.Interactive.WeightedTable
   _movingTransform: {fileID: 2402334289090495434}
   _movingRigidbody: {fileID: 8217764553504365796}
   _targetMass: 9
@@ -1903,7 +1903,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 3759839280564848631}
-        m_TargetAssemblyTypeName: EscapeWall.Audio.ProceduralSoundGenerator, Assembly-CSharp
+        m_TargetAssemblyTypeName: EscapeCube.Audio.ProceduralSoundGenerator, Assembly-CSharp
         m_MethodName: Play
         m_Mode: 1
         m_Arguments:
@@ -1915,7 +1915,7 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
       - m_Target: {fileID: 161360048312837898}
-        m_TargetAssemblyTypeName: EscapeWall.Interactive.IndicatorLight, Assembly-CSharp
+        m_TargetAssemblyTypeName: EscapeCube.Interactive.IndicatorLight, Assembly-CSharp
         m_MethodName: SetGreen
         m_Mode: 1
         m_Arguments:
@@ -1930,7 +1930,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 3759839280564848631}
-        m_TargetAssemblyTypeName: EscapeWall.Audio.ProceduralSoundGenerator, Assembly-CSharp
+        m_TargetAssemblyTypeName: EscapeCube.Audio.ProceduralSoundGenerator, Assembly-CSharp
         m_MethodName: Play
         m_Mode: 1
         m_Arguments:
@@ -1942,7 +1942,7 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
       - m_Target: {fileID: 161360048312837898}
-        m_TargetAssemblyTypeName: EscapeWall.Interactive.IndicatorLight, Assembly-CSharp
+        m_TargetAssemblyTypeName: EscapeCube.Interactive.IndicatorLight, Assembly-CSharp
         m_MethodName: SetRed
         m_Mode: 1
         m_Arguments:
@@ -2088,7 +2088,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 98fee5d1a3e5b3b4bad6bdd08d511680, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Audio.ProceduralSoundGenerator
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.Audio.ProceduralSoundGenerator
   _sound:
     name: Sound
     soundType: 1
@@ -2151,7 +2151,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 70c04eb7b322eb8459b109895956a8c4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.UnhideObjectAfterEntering
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.UnhideObjectAfterEntering
   _object: {fileID: 7417678635951962928}
   _arCamera: {fileID: 0}
   _arCameraInsideLock: {fileID: 0}
@@ -2172,7 +2172,7 @@ MonoBehaviour:
           m_BoolArgument: 1
         m_CallState: 2
       - m_Target: {fileID: 1031039323871279052}
-        m_TargetAssemblyTypeName: EscapeWall.Interactive.SlidingDoor, Assembly-CSharp
+        m_TargetAssemblyTypeName: EscapeCube.Interactive.SlidingDoor, Assembly-CSharp
         m_MethodName: Close
         m_Mode: 1
         m_Arguments:
@@ -2519,7 +2519,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 224802ddb55565a46897d027195f9aea, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.CameraEnterTrigger
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.CameraEnterTrigger
   _player1Transform: {fileID: 1530808642132041107}
   _player2Transform: {fileID: 3355553616591142033}
   _playerTransform: {fileID: 0}
@@ -2528,7 +2528,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 242441220937312468}
-        m_TargetAssemblyTypeName: EscapeWall.WallHatch, Assembly-CSharp
+        m_TargetAssemblyTypeName: EscapeCube.WallHatch, Assembly-CSharp
         m_MethodName: PreventClose
         m_Mode: 1
         m_Arguments:
@@ -2540,7 +2540,7 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
       - m_Target: {fileID: 7244546793473068209}
-        m_TargetAssemblyTypeName: EscapeWall.WallHatch, Assembly-CSharp
+        m_TargetAssemblyTypeName: EscapeCube.WallHatch, Assembly-CSharp
         m_MethodName: PreventClose
         m_Mode: 1
         m_Arguments:
@@ -2555,7 +2555,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 242441220937312468}
-        m_TargetAssemblyTypeName: EscapeWall.WallHatch, Assembly-CSharp
+        m_TargetAssemblyTypeName: EscapeCube.WallHatch, Assembly-CSharp
         m_MethodName: AllowClose
         m_Mode: 1
         m_Arguments:
@@ -2567,7 +2567,7 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
       - m_Target: {fileID: 7244546793473068209}
-        m_TargetAssemblyTypeName: EscapeWall.WallHatch, Assembly-CSharp
+        m_TargetAssemblyTypeName: EscapeCube.WallHatch, Assembly-CSharp
         m_MethodName: AllowClose
         m_Mode: 1
         m_Arguments:
@@ -2610,7 +2610,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0fb3102062554cb44adcf5015d1ea188, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.VaccumTrigger
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.VaccumTrigger
   _axis: 4
   _invert: 0
   _forceStrength: 4
@@ -2679,7 +2679,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d727e642cdff580469432b8fa7bf09b1, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.ReturnItemToPlayerTrigger
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.ReturnItemToPlayerTrigger
 --- !u!1 &4252535757736020430
 GameObject:
   m_ObjectHideFlags: 0
@@ -2730,7 +2730,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dee588895e162394da357a99793caae7, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.WallSide
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.WallSide
 --- !u!1 &4374617307772975077
 GameObject:
   m_ObjectHideFlags: 0
@@ -2796,7 +2796,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d727e642cdff580469432b8fa7bf09b1, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.ReturnItemToPlayerTrigger
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.ReturnItemToPlayerTrigger
 --- !u!1 &4846106392733038828
 GameObject:
   m_ObjectHideFlags: 0
@@ -2840,7 +2840,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 278faf56929bd12408d04f9dc8ff3ae1, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Interactive.LeverPuzzleController
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.Interactive.LeverPuzzleController
   _playerALeftLight: {fileID: 5225097666018119237}
   _playerARightLight: {fileID: 7986399314066189993}
   _playerBLeftLight: {fileID: 6244661460442607101}
@@ -2866,7 +2866,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 524074648443583680}
-        m_TargetAssemblyTypeName: EscapeWall.Interactive.EscapeElevatorSequence,
+        m_TargetAssemblyTypeName: EscapeCube.Interactive.EscapeElevatorSequence,
           Assembly-CSharp
         m_MethodName: StartEscapeSequence
         m_Mode: 1
@@ -4603,7 +4603,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: eb9279049dbaeb54ea9cf59c8dd99002, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.TheWall
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.TheWall
   _playerOne: {fileID: 6723962318833543332}
   _playerTwo: {fileID: 8056535530929499090}
   _playerHiddenOne: {fileID: 2426822828059904394}
@@ -4612,7 +4612,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1031039323871279052}
-        m_TargetAssemblyTypeName: EscapeWall.Interactive.SlidingDoor, Assembly-CSharp
+        m_TargetAssemblyTypeName: EscapeCube.Interactive.SlidingDoor, Assembly-CSharp
         m_MethodName: Open
         m_Mode: 1
         m_Arguments:
@@ -4691,7 +4691,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d727e642cdff580469432b8fa7bf09b1, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.ReturnItemToPlayerTrigger
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.ReturnItemToPlayerTrigger
 --- !u!1 &5404112195675301004
 GameObject:
   m_ObjectHideFlags: 0
@@ -6476,7 +6476,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dee588895e162394da357a99793caae7, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.WallSide
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.WallSide
 --- !u!1 &6810882461375637319
 GameObject:
   m_ObjectHideFlags: 0
@@ -7074,7 +7074,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dee588895e162394da357a99793caae7, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.WallSide
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.WallSide
 --- !u!1 &8093470316296745200
 GameObject:
   m_ObjectHideFlags: 0
@@ -7172,7 +7172,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d727e642cdff580469432b8fa7bf09b1, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.ReturnItemToPlayerTrigger
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.ReturnItemToPlayerTrigger
 --- !u!1 &8319852938902761801
 GameObject:
   m_ObjectHideFlags: 0
@@ -7238,7 +7238,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d727e642cdff580469432b8fa7bf09b1, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.ReturnItemToPlayerTrigger
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.ReturnItemToPlayerTrigger
 --- !u!1 &8967393775586425533
 GameObject:
   m_ObjectHideFlags: 0
@@ -7362,7 +7362,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 01376b91368e90a44aa1fc73c6f99abf, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Interactive.IndicatorLight
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.Interactive.IndicatorLight
 --- !u!1001 &220443175275632061
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7561,7 +7561,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 01376b91368e90a44aa1fc73c6f99abf, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Interactive.IndicatorLight
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.Interactive.IndicatorLight
 --- !u!1001 &286959054865160479
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7654,7 +7654,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 01376b91368e90a44aa1fc73c6f99abf, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Interactive.IndicatorLight
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.Interactive.IndicatorLight
 --- !u!1001 &442196256638523327
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7864,7 +7864,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 309d66f18f6c1a34aadee4ea9247318d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Items.DraggablePhysicalItem
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.Items.DraggablePhysicalItem
   _rigidbody: {fileID: 1580566759681823636}
   _spring: 600
   _damper: 8
@@ -7968,7 +7968,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 01376b91368e90a44aa1fc73c6f99abf, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Interactive.IndicatorLight
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.Interactive.IndicatorLight
 --- !u!1001 &1424392612808967198
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8061,7 +8061,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 01376b91368e90a44aa1fc73c6f99abf, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Interactive.IndicatorLight
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.Interactive.IndicatorLight
 --- !u!1001 &1516445938040940026
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8764,7 +8764,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: be87e2c2b9119644a970e4e0b34fc85a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Interactive.PullLever
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.Interactive.PullLever
 --- !u!1001 &3029886237613414977
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9031,7 +9031,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 01376b91368e90a44aa1fc73c6f99abf, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Interactive.IndicatorLight
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.Interactive.IndicatorLight
 --- !u!1001 &3258976834301105213
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9316,7 +9316,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a29150a1131697b4bafb05fbebb4c3ab, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Items.MorseLight
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.Items.MorseLight
 --- !u!1001 &3824739240204324365
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9409,7 +9409,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 01376b91368e90a44aa1fc73c6f99abf, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Interactive.IndicatorLight
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.Interactive.IndicatorLight
 --- !u!1001 &4102186114902398125
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9742,39 +9742,39 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6605513027062929581, guid: 0e20883af1f9db842b5d1e1fcbb64808, type: 3}
       propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: EscapeWall.TheWall, Assembly-CSharp
+      value: EscapeCube.TheWall, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 6605513027062929581, guid: 0e20883af1f9db842b5d1e1fcbb64808, type: 3}
       propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
-      value: EscapeWall.WallHatch, Assembly-CSharp
+      value: EscapeCube.WallHatch, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 6605513027062929581, guid: 0e20883af1f9db842b5d1e1fcbb64808, type: 3}
       propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[2].m_TargetAssemblyTypeName
-      value: EscapeWall.Interactive.SlidingDoor, Assembly-CSharp
+      value: EscapeCube.Interactive.SlidingDoor, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 6605513027062929581, guid: 0e20883af1f9db842b5d1e1fcbb64808, type: 3}
       propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[3].m_TargetAssemblyTypeName
-      value: EscapeWall.Audio.ProceduralSoundGenerator, Assembly-CSharp
+      value: EscapeCube.Audio.ProceduralSoundGenerator, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 6605513027062929581, guid: 0e20883af1f9db842b5d1e1fcbb64808, type: 3}
       propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[4].m_TargetAssemblyTypeName
-      value: EscapeWall.Interactive.IndicatorLight, Assembly-CSharp
+      value: EscapeCube.Interactive.IndicatorLight, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 6605513027062929581, guid: 0e20883af1f9db842b5d1e1fcbb64808, type: 3}
       propertyPath: OnClose.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: EscapeWall.WallHatch, Assembly-CSharp
+      value: EscapeCube.WallHatch, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 6605513027062929581, guid: 0e20883af1f9db842b5d1e1fcbb64808, type: 3}
       propertyPath: OnClose.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
-      value: EscapeWall.Audio.ProceduralSoundGenerator, Assembly-CSharp
+      value: EscapeCube.Audio.ProceduralSoundGenerator, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 6605513027062929581, guid: 0e20883af1f9db842b5d1e1fcbb64808, type: 3}
       propertyPath: OnClose.m_PersistentCalls.m_Calls.Array.data[2].m_TargetAssemblyTypeName
-      value: EscapeWall.Interactive.IndicatorLight, Assembly-CSharp
+      value: EscapeCube.Interactive.IndicatorLight, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 6605513027062929581, guid: 0e20883af1f9db842b5d1e1fcbb64808, type: 3}
       propertyPath: OnClosed.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: EscapeWall.TheWall, Assembly-CSharp
+      value: EscapeCube.TheWall, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 6605513027062929581, guid: 0e20883af1f9db842b5d1e1fcbb64808, type: 3}
       propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -9900,7 +9900,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 98fee5d1a3e5b3b4bad6bdd08d511680, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Audio.ProceduralSoundGenerator
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.Audio.ProceduralSoundGenerator
 --- !u!114 &7244546793473068209 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6605513027062929581, guid: 0e20883af1f9db842b5d1e1fcbb64808, type: 3}
@@ -9911,7 +9911,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 99e937c508675b048b12a31e901e1a02, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.WallHatch
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.WallHatch
 --- !u!1001 &4829019725089338898
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10069,7 +10069,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 244882084599135239, guid: 2375c6cb3d7640544aa6c3d005749314, type: 3}
       propertyPath: OnSolved.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
-      value: EscapeWall.Items.MorseLight, Assembly-CSharp
+      value: EscapeCube.Items.MorseLight, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 244882084599135239, guid: 2375c6cb3d7640544aa6c3d005749314, type: 3}
       propertyPath: OnSolved.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -10448,11 +10448,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5508266059264774023, guid: a46484d572aa0784fb2fb52006e8609d, type: 3}
       propertyPath: OnActivated.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: EscapeWall.Interactive.IndicatorLight, Assembly-CSharp
+      value: EscapeCube.Interactive.IndicatorLight, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 5508266059264774023, guid: a46484d572aa0784fb2fb52006e8609d, type: 3}
       propertyPath: OnActivated.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
-      value: EscapeWall.Interactive.EscapeElevatorSequence, Assembly-CSharp
+      value: EscapeCube.Interactive.EscapeElevatorSequence, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 5508266059264774023, guid: a46484d572aa0784fb2fb52006e8609d, type: 3}
       propertyPath: OnActivated.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -10487,7 +10487,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: eac353e723b150f4691a62aee67a6d42, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Interactive.WallKeySocket
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.Interactive.WallKeySocket
 --- !u!4 &7981702592668870972 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2950118724842747444, guid: a46484d572aa0784fb2fb52006e8609d, type: 3}
@@ -11068,7 +11068,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5508266059264774023, guid: a46484d572aa0784fb2fb52006e8609d, type: 3}
       propertyPath: OnActivated.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: EscapeWall.Interactive.IndicatorLight, Assembly-CSharp
+      value: EscapeCube.Interactive.IndicatorLight, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 5508266059264774023, guid: a46484d572aa0784fb2fb52006e8609d, type: 3}
       propertyPath: OnActivated.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -11102,7 +11102,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: eac353e723b150f4691a62aee67a6d42, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Interactive.WallKeySocket
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.Interactive.WallKeySocket
 --- !u!4 &8711846030438151976 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2950118724842747444, guid: a46484d572aa0784fb2fb52006e8609d, type: 3}
@@ -11441,7 +11441,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 01376b91368e90a44aa1fc73c6f99abf, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Interactive.IndicatorLight
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.Interactive.IndicatorLight
 --- !u!4 &7984454173826669176 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3908229834454635340, guid: f38290cac3dd0b34a8d19b07da94922c, type: 3}
@@ -11581,23 +11581,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6605513027062929581, guid: 0e20883af1f9db842b5d1e1fcbb64808, type: 3}
       propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[2].m_TargetAssemblyTypeName
-      value: EscapeWall.Interactive.SlidingDoor, Assembly-CSharp
+      value: EscapeCube.Interactive.SlidingDoor, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 6605513027062929581, guid: 0e20883af1f9db842b5d1e1fcbb64808, type: 3}
       propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[3].m_TargetAssemblyTypeName
-      value: EscapeWall.Audio.ProceduralSoundGenerator, Assembly-CSharp
+      value: EscapeCube.Audio.ProceduralSoundGenerator, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 6605513027062929581, guid: 0e20883af1f9db842b5d1e1fcbb64808, type: 3}
       propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[4].m_TargetAssemblyTypeName
-      value: EscapeWall.Interactive.IndicatorLight, Assembly-CSharp
+      value: EscapeCube.Interactive.IndicatorLight, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 6605513027062929581, guid: 0e20883af1f9db842b5d1e1fcbb64808, type: 3}
       propertyPath: OnClose.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
-      value: EscapeWall.Audio.ProceduralSoundGenerator, Assembly-CSharp
+      value: EscapeCube.Audio.ProceduralSoundGenerator, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 6605513027062929581, guid: 0e20883af1f9db842b5d1e1fcbb64808, type: 3}
       propertyPath: OnClose.m_PersistentCalls.m_Calls.Array.data[2].m_TargetAssemblyTypeName
-      value: EscapeWall.Interactive.IndicatorLight, Assembly-CSharp
+      value: EscapeCube.Interactive.IndicatorLight, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 6605513027062929581, guid: 0e20883af1f9db842b5d1e1fcbb64808, type: 3}
       propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -11694,7 +11694,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 99e937c508675b048b12a31e901e1a02, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.WallHatch
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.WallHatch
 --- !u!82 &2555328490247405379 stripped
 AudioSource:
   m_CorrespondingSourceObject: {fileID: 8899242199712911162, guid: 0e20883af1f9db842b5d1e1fcbb64808, type: 3}
@@ -11710,7 +11710,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 98fee5d1a3e5b3b4bad6bdd08d511680, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Audio.ProceduralSoundGenerator
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.Audio.ProceduralSoundGenerator
 --- !u!4 &3690858904209865669 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7768353691109182396, guid: 0e20883af1f9db842b5d1e1fcbb64808, type: 3}
@@ -11827,7 +11827,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: be87e2c2b9119644a970e4e0b34fc85a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Interactive.PullLever
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.Interactive.PullLever
 --- !u!4 &5564632233317569584 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1220939204288592881, guid: 37a8273e2869bd14b8b0bd2687c54142, type: 3}
@@ -12018,7 +12018,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: be87e2c2b9119644a970e4e0b34fc85a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Interactive.PullLever
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.Interactive.PullLever
 --- !u!4 &5760593852682509840 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1220939204288592881, guid: 37a8273e2869bd14b8b0bd2687c54142, type: 3}
@@ -12111,7 +12111,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 01376b91368e90a44aa1fc73c6f99abf, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Interactive.IndicatorLight
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.Interactive.IndicatorLight
 --- !u!4 &6322170797884463030 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3908229834454635340, guid: f38290cac3dd0b34a8d19b07da94922c, type: 3}
@@ -12420,7 +12420,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: be87e2c2b9119644a970e4e0b34fc85a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Interactive.PullLever
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.Interactive.PullLever
 --- !u!4 &7599685643741644010 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1220939204288592881, guid: 37a8273e2869bd14b8b0bd2687c54142, type: 3}

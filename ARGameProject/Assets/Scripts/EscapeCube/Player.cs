@@ -1,11 +1,11 @@
-using EscapeWall.PlayerComponents;
-using EscapeWall.PlayerComponents.EWInput;
-using EscapeWall.PlayerComponents.Interaction;
-using EscapeWall.WallPlacer;
+using EscapeCube.PlayerComponents;
+using EscapeCube.PlayerComponents.EWInput;
+using EscapeCube.PlayerComponents.Interaction;
+using EscapeCube.WallPlacer;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace EscapeWall
+namespace EscapeCube
 {
     [RequireComponent(typeof(PlayerInputHandler))]
     [RequireComponent(typeof(PlayerController))]

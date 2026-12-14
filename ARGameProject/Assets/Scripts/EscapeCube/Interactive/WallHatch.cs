@@ -1,9 +1,9 @@
 using System.Collections;
-using EscapeWall.PlayerComponents.Interaction;
+using EscapeCube.PlayerComponents.Interaction;
 using UnityEngine;
 using UnityEngine.Events;
 
-namespace EscapeWall.Interactive
+namespace EscapeCube.Interactive
 {
     public class WallHatch : MonoBehaviour, IInteractable
     {

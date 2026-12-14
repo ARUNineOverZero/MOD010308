@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.Events;
 
-namespace EscapeWall.Interactive
+namespace EscapeCube.Interactive
 {
     public class SlidingDoorController : MonoBehaviour
     {

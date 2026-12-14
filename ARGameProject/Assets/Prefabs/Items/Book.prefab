@@ -209,7 +209,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 38c6be679a12ae44498e3f3e6ec3f4c8, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Items.Book
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.Items.Book
   _rigidbody: {fileID: 8683134401273044791}
   _pagesLeft: {fileID: 5786653561179625085}
   _pagesRight: {fileID: 9018666679154172553}

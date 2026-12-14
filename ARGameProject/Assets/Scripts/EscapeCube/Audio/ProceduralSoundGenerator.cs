@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace EscapeWall.Audio
+namespace EscapeCube.Audio
 {
     public enum SoundType
     {

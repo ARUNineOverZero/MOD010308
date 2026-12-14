@@ -1987,7 +1987,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1076080292}
-        m_TargetAssemblyTypeName: EscapeWall.Debug.DebugBillBoard, Assembly-CSharp
+        m_TargetAssemblyTypeName: EscapeCube.Debug.DebugBillBoard, Assembly-CSharp
         m_MethodName: UpdateText
         m_Mode: 0
         m_Arguments:
@@ -4321,7 +4321,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 99005343}
-        m_TargetAssemblyTypeName: EscapeWall.GameManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: EscapeCube.GameManager, Assembly-CSharp
         m_MethodName: ReloadCurrentScene
         m_Mode: 1
         m_Arguments:
@@ -22825,7 +22825,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a89ef16299c7e73488f92750db5bb320, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Debug.FaceCamera
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.Debug.FaceCamera
 --- !u!43 &1079094555
 Mesh:
   m_ObjectHideFlags: 0
@@ -35318,7 +35318,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1813481517}
-        m_TargetAssemblyTypeName: EscapeWall.Player, Assembly-CSharp
+        m_TargetAssemblyTypeName: EscapeCube.Player, Assembly-CSharp
         m_MethodName: EnterWallPlacementControllerMode
         m_Mode: 1
         m_Arguments:
@@ -35330,7 +35330,7 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
       - m_Target: {fileID: 1813481514}
-        m_TargetAssemblyTypeName: EscapeWall.ARCameraInsideLock, Assembly-CSharp
+        m_TargetAssemblyTypeName: EscapeCube.ARCameraInsideLock, Assembly-CSharp
         m_MethodName: SetLockHidden
         m_Mode: 1
         m_Arguments:
@@ -35342,7 +35342,7 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
       - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: EscapeWall.ARCameraInsideLock, Assembly-CSharp
+        m_TargetAssemblyTypeName: EscapeCube.ARCameraInsideLock, Assembly-CSharp
         m_MethodName: 
         m_Mode: 1
         m_Arguments:
@@ -41713,7 +41713,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 42bceedfbc4a69848887ff59b95a3804, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.ARCameraInsideLock
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.ARCameraInsideLock
   arCamera: {fileID: 1813481511}
   _worldRoot: {fileID: 1914346661}
   _arrow: {fileID: 2063762117}
@@ -41742,7 +41742,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: efdca45ff829ff44d8e59fd89c0a536c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.PlayerComponents.PlayerController
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.PlayerComponents.PlayerController
   _inputHandler: {fileID: 1813481516}
   _camera: {fileID: 1813481511}
   _interactionManager: {fileID: 1813481519}
@@ -41762,7 +41762,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3c414a362a6c0a542b1c31f663203478, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.PlayerComponents.PlayerInputHandler
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.PlayerComponents.PlayerInputHandler
   _ignoreTouchesOverUI: 1
 --- !u!114 &1813481517
 MonoBehaviour:
@@ -41775,7 +41775,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 507c4aa5873ceda438c75d6aa8e03540, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Player
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.Player
   _inputHandler: {fileID: 1813481516}
   _wallPlacerController: {fileID: 1813481518}
   _interactionManager: {fileID: 1813481519}
@@ -41795,7 +41795,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 319052d573a79104aa4d3e2775b71fe9, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.WallPlacer.WallPlacerController
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.WallPlacer.WallPlacerController
   _raycastManager: {fileID: 923425325}
   _planeManager: {fileID: 923425326}
   _anchorManager: {fileID: 923425324}
@@ -41837,7 +41837,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4dfc0c53a45ea3d47a9aada75e4ae3c0, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.PlayerComponents.Interaction.InteractionManager
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.PlayerComponents.Interaction.InteractionManager
   _button: {fileID: 1864552991}
   _buttonText: {fileID: 497141268}
 --- !u!114 &1813481520
@@ -41851,7 +41851,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8650bbfad2eac294d9808e13341d8967, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.PlayerComponents.PlayerHand
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.PlayerComponents.PlayerHand
   _camera: {fileID: 1813481511}
   grabDistance: 2
   hoverSpeed: 10
@@ -43387,7 +43387,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1813481519}
-        m_TargetAssemblyTypeName: EscapeWall.PlayerComponents.Interaction.InteractionManager,
+        m_TargetAssemblyTypeName: EscapeCube.PlayerComponents.Interaction.InteractionManager,
           Assembly-CSharp
         m_MethodName: InteractButtonPressed
         m_Mode: 1

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace EscapeWall.Items
+namespace EscapeCube.Items
 {
     public class Rotator : MonoBehaviour
 {

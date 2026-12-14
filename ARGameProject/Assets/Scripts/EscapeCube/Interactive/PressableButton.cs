@@ -1,11 +1,11 @@
 using System;
 using System.Collections;
-using EscapeWall.Items;
-using EscapeWall.PlayerComponents.Interaction;
+using EscapeCube.Items;
+using EscapeCube.PlayerComponents.Interaction;
 using UnityEngine;
 using UnityEngine.Events;
 
-namespace EscapeWall.Interactive
+namespace EscapeCube.Interactive
 {
     public class PressableButton : MonoBehaviour, IInteractable
     {

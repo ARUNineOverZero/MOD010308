@@ -2695,7 +2695,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2d012ec15ebe0924787968711bdae749, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Items.PhysicalItem
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.Items.PhysicalItem
   _rigidbody: {fileID: 2091768237508011745}
 --- !u!1 &8833031815424238365
 GameObject:

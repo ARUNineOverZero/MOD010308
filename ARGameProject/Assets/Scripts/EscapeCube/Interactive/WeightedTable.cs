@@ -1,9 +1,9 @@
 using System.Collections.Generic;
-using EscapeWall.PlayerComponents;
+using EscapeCube.PlayerComponents;
 using UnityEngine;
 using UnityEngine.Events;
 
-namespace EscapeWall.Interactive
+namespace EscapeCube.Interactive
 {
     public class WeightedTable : MonoBehaviour
     {

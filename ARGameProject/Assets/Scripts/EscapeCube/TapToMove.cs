@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-namespace EscapeWall
+namespace EscapeCube
 {
     public interface ITapable
     {

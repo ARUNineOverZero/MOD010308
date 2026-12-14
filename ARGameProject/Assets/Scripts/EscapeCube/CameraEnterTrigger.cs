@@ -1,9 +1,9 @@
 using System.Collections.Generic;
-using EscapeWall.Items;
+using EscapeCube.Items;
 using UnityEngine;
 using UnityEngine.Events;
 
-namespace EscapeWall
+namespace EscapeCube
 {
     public class CameraEnterTrigger : MonoBehaviour
     {

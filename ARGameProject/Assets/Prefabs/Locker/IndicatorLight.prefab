@@ -2988,7 +2988,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 01376b91368e90a44aa1fc73c6f99abf, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EscapeWall.Interactive.IndicatorLight
+  m_EditorClassIdentifier: Assembly-CSharp::EscapeCube.Interactive.IndicatorLight
   _renderer: {fileID: 5920836294436282060}
   _pointLight: {fileID: 0}
   _initialState: 0
