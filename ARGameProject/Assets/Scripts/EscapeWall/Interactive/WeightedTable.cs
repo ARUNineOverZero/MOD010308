@@ -39,9 +39,22 @@ namespace EscapeWall.Interactive
         private Transform _resolvedMoveTarget;
         private Collider[] _triggerColliders;
         private Vector3 _startLocalPosition;
+        private float _currentDropDistance;
         private float _currentMass;
         private int _restingObjectCount;
         private bool _isTriggered;
+
+        private Vector3 _lastFixedParentWorldPos;
+        private Quaternion _lastFixedParentWorldRot;
+        private Vector3 _lastLateParentWorldPos;
+        private Quaternion _lastLateParentWorldRot;
+        private bool _hasParentTracking;
+        private bool _isParentMoving;
+        private float _parentStationaryTimer;
+
+        private const float ParentMoveEpsilonSqr = 0.00000001f;
+        private const float ParentRotEpsilonDeg = 0.001f;
+        private const float ParentStopGraceSeconds = 0.15f;
 
         public float CurrentMass => _currentMass;
         public int ObjectCount => _restingObjectCount;
@@ -71,6 +84,8 @@ namespace EscapeWall.Interactive
 
             _triggerColliders = GetComponentsInChildren<Collider>(true);
             _startLocalPosition = _resolvedMoveTarget.localPosition;
+            _currentDropDistance = 0f;
+            ResetParentTracking();
 
             Physics.SyncTransforms();
             EvaluateMass();
@@ -81,14 +96,121 @@ namespace EscapeWall.Interactive
             if (_resolvedMoveTarget == null)
                 return;
 
+            ResetParentTracking();
             Physics.SyncTransforms();
             EvaluateMass();
         }
 
         private void FixedUpdate()
         {
+            UpdateParentMovementStateFixed();
             EvaluateMass();
             UpdateTablePosition();
+        }
+
+        private void LateUpdate()
+        {
+            if (_resolvedMoveTarget == null)
+                return;
+
+            Transform parent = _resolvedMoveTarget.parent;
+            if (parent == null)
+                return;
+
+            bool movedThisFrame = HasTransformMoved(parent, _lastLateParentWorldPos, _lastLateParentWorldRot);
+            _lastLateParentWorldPos = parent.position;
+            _lastLateParentWorldRot = parent.rotation;
+
+            if (movedThisFrame)
+            {
+                _isParentMoving = true;
+                _parentStationaryTimer = 0f;
+
+                if (_movingRigidbody != null && _movingRigidbody.isKinematic)
+                    _movingRigidbody.interpolation = RigidbodyInterpolation.None;
+
+                _resolvedMoveTarget.localPosition = GetDesiredLocalPosition();
+            }
+            else if (_isParentMoving)
+            {
+                _resolvedMoveTarget.localPosition = GetDesiredLocalPosition();
+            }
+        }
+
+        private void ResetParentTracking()
+        {
+            _isParentMoving = false;
+            _parentStationaryTimer = 0f;
+
+            Transform parent = _resolvedMoveTarget != null ? _resolvedMoveTarget.parent : null;
+            if (parent != null)
+            {
+                _lastFixedParentWorldPos = parent.position;
+                _lastFixedParentWorldRot = parent.rotation;
+                _lastLateParentWorldPos = parent.position;
+                _lastLateParentWorldRot = parent.rotation;
+                _hasParentTracking = true;
+            }
+            else
+            {
+                _hasParentTracking = false;
+            }
+        }
+
+        private void UpdateParentMovementStateFixed()
+        {
+            Transform parent = _resolvedMoveTarget != null ? _resolvedMoveTarget.parent : null;
+            if (parent == null)
+            {
+                _isParentMoving = false;
+                _hasParentTracking = false;
+                return;
+            }
+
+            if (!_hasParentTracking)
+            {
+                ResetParentTracking();
+                return;
+            }
+
+            bool movedSinceLastFixed = HasTransformMoved(parent, _lastFixedParentWorldPos, _lastFixedParentWorldRot);
+            _lastFixedParentWorldPos = parent.position;
+            _lastFixedParentWorldRot = parent.rotation;
+
+            if (movedSinceLastFixed)
+            {
+                _isParentMoving = true;
+                _parentStationaryTimer = 0f;
+            }
+            else if (_isParentMoving)
+            {
+                _parentStationaryTimer += Time.fixedDeltaTime;
+                if (_parentStationaryTimer >= ParentStopGraceSeconds)
+                {
+                    _isParentMoving = false;
+                    _parentStationaryTimer = 0f;
+
+                    if (_movingRigidbody != null && _movingRigidbody.isKinematic)
+                    {
+                        _movingRigidbody.position = _resolvedMoveTarget.position;
+                        _movingRigidbody.interpolation = RigidbodyInterpolation.Interpolate;
+                    }
+                }
+            }
+        }
+
+        private static bool HasTransformMoved(Transform t, Vector3 lastPos, Quaternion lastRot)
+        {
+            if ((t.position - lastPos).sqrMagnitude > ParentMoveEpsilonSqr)
+                return true;
+
+            return Quaternion.Angle(t.rotation, lastRot) > ParentRotEpsilonDeg;
+        }
+
+        private Vector3 GetDesiredLocalPosition()
+        {
+            Vector3 dir = _moveDirection.sqrMagnitude > 0.0001f ? _moveDirection.normalized : Vector3.down;
+            return _startLocalPosition + dir * _currentDropDistance;
         }
 
         private void EvaluateMass()
@@ -149,46 +271,61 @@ namespace EscapeWall.Interactive
             if (_resolvedMoveTarget == null)
                 return;
 
-            float dropDistance = Progress * _maxDropDistance;
+            float targetDropDistance = Progress * _maxDropDistance;
+            float previousDropDistance = _currentDropDistance;
+            _currentDropDistance = Mathf.MoveTowards(
+                _currentDropDistance,
+                targetDropDistance,
+                _moveSpeed * Time.fixedDeltaTime
+            );
 
-            Vector3 dir = _moveDirection.sqrMagnitude > 0.0001f ? _moveDirection.normalized : Vector3.down;
-            Vector3 targetLocalPos = _startLocalPosition + dir * dropDistance;
+            bool dropChanged = !Mathf.Approximately(_currentDropDistance, previousDropDistance);
+            Vector3 desiredLocalPos = GetDesiredLocalPosition();
 
             bool useKinematicBody = _movingRigidbody != null && _movingRigidbody.isKinematic;
             Transform parent = _resolvedMoveTarget.parent;
 
-            Vector3 currentLocalPos = useKinematicBody
-                ? (parent != null
-                    ? parent.InverseTransformPoint(_movingRigidbody.position)
-                    : _movingRigidbody.position)
-                : _resolvedMoveTarget.localPosition;
+            if (_isParentMoving)
+            {
+                WakeRestingBodies();
 
-            if ((targetLocalPos - currentLocalPos).sqrMagnitude <= 0.0000001f)
+                _resolvedMoveTarget.localPosition = desiredLocalPos;
+                if (useKinematicBody)
+                {
+                    _movingRigidbody.interpolation = RigidbodyInterpolation.None;
+                    _movingRigidbody.position = _resolvedMoveTarget.position;
+                }
                 return;
+            }
 
+            if (useKinematicBody)
+            {
+                Vector3 desiredWorldPos = parent != null
+                    ? parent.TransformPoint(desiredLocalPos)
+                    : desiredLocalPos;
+
+                if (!dropChanged && (desiredWorldPos - _movingRigidbody.position).sqrMagnitude <= 0.0000001f)
+                    return;
+
+                WakeRestingBodies();
+                _movingRigidbody.MovePosition(desiredWorldPos);
+            }
+            else
+            {
+                if (!dropChanged && (desiredLocalPos - _resolvedMoveTarget.localPosition).sqrMagnitude <= 0.0000001f)
+                    return;
+
+                WakeRestingBodies();
+                _resolvedMoveTarget.localPosition = desiredLocalPos;
+            }
+        }
+
+        private void WakeRestingBodies()
+        {
             foreach (Rigidbody rb in _uniqueBodies)
             {
                 if (rb != null && rb.IsSleeping())
                     rb.WakeUp();
-            }
-
-            Vector3 nextLocalPos = Vector3.MoveTowards(
-                currentLocalPos,
-                targetLocalPos,
-                _moveSpeed * Time.fixedDeltaTime
-            );
-
-            if (useKinematicBody)
-            {
-                Vector3 nextWorldPos = parent != null
-                    ? parent.TransformPoint(nextLocalPos)
-                    : nextLocalPos;
-
-                _movingRigidbody.MovePosition(nextWorldPos);
-            }
-            else
-            {
-                _resolvedMoveTarget.localPosition = nextLocalPos;
             }
         }
 
