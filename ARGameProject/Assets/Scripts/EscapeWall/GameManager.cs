@@ -3,13 +3,14 @@ using Unity.VisualScripting;
 using Unity.XR.CoreUtils;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.SceneManagement;
 using UnityEngine.XR.ARFoundation;
 
 namespace EscapeWall
 {
     public class GameManager : MonoBehaviour
     {
-        #region Static 
+        #region Static
 
         private static GameManager _instance;
         public static GameManager Instance => _instance;
@@ -20,7 +21,6 @@ namespace EscapeWall
                 Destroy(instance.gameObject);
             else
                 _instance = instance;
-
         }
 
         #endregion Static
@@ -48,6 +48,7 @@ namespace EscapeWall
         private Side _cameraSideOfWall = Side.None;
         public Side CameraSideOfWall => _cameraSideOfWall;
         private TheWall _theWall;
+
         public Side ActivePlayerSide
         {
             get
@@ -58,6 +59,7 @@ namespace EscapeWall
                 return _theWall != null ? _theWall.ActivePlayerSide : _cameraSideOfWall;
             }
         }
+
         public UnityEvent<string> onSideOfWallChanged;
 
         private void Awake()
@@ -102,6 +104,19 @@ namespace EscapeWall
         }
 
         public void SetCameraLockPosition(Vector3 lockPosition) => _arCameraInsideLock.SetLockPosition(lockPosition);
+
+        public void ReloadCurrentScene() => SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+
+        public void QuitGame()
+        {
+            {
+#if UNITY_EDITOR
+                UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
+            }
+        }
     }
 
     public enum Side
