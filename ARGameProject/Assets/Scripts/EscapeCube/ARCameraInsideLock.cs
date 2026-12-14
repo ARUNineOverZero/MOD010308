@@ -1,4 +1,5 @@
 using System.Linq;
+using TMPro;
 using UnityEngine;
 
 namespace EscapeCube
@@ -33,6 +34,13 @@ namespace EscapeCube
         [Header("Arrow")]
         [SerializeField] private float _arrowDistance = 0.4f;
 
+        [Header("Guidance UI")]
+        [SerializeField] private TMP_Text _guidanceText;
+        [Tooltip("Optional parent panel/container to toggle with the guidance text. Defaults to Guidance Text's GameObject.")]
+        [SerializeField] private GameObject _guidanceContainer;
+        [SerializeField, TextArea(2, 4)] private string _followArrowMessage = "Out of bounds! Follow the arrow to find the ball.";
+        [SerializeField, TextArea(2, 4)] private string _walkToBallMessage = "Walk the phone into the ball to return to the play area.";
+
         private Vector3 _lockPosition;
         private bool _isLocked;
         public bool IsLocked => _isLocked;
@@ -51,6 +59,8 @@ namespace EscapeCube
 
             if (_ball != null)
                 _ball.gameObject.SetActive(false);
+
+            SetGuidanceVisible(false);
 
             _hiddenLayer = LayerMask.NameToLayer(_hiddenLayerName);
             if (_worldRoot != null)
@@ -97,8 +107,13 @@ namespace EscapeCube
 
         private void SetIndicatorsActive(bool isActive)
         {
-            _arrow.gameObject.SetActive(isActive);
-            _ball.gameObject.SetActive(isActive);
+            if (_arrow != null)
+                _arrow.gameObject.SetActive(isActive);
+
+            if (_ball != null)
+                _ball.gameObject.SetActive(isActive);
+
+            SetGuidanceVisible(isActive);
         }
 
         private void SetPreviousPoint(Vector3 position)
@@ -151,6 +166,32 @@ namespace EscapeCube
                         _arrow.rotation = Quaternion.LookRotation(lookDir);
                 }
             }
+
+            UpdateGuidanceUI(ballOnScreen);
+        }
+
+        private void UpdateGuidanceUI(bool ballOnScreen)
+        {
+            SetGuidanceVisible(true);
+
+            if (_guidanceText == null)
+                return;
+
+            string message = ballOnScreen ? _walkToBallMessage : _followArrowMessage;
+            if (_guidanceText.text != message)
+                _guidanceText.text = message;
+        }
+
+        private void SetGuidanceVisible(bool visible)
+        {
+            GameObject target = _guidanceContainer != null
+                ? _guidanceContainer
+                : _guidanceText != null
+                    ? _guidanceText.gameObject
+                    : null;
+
+            if (target != null && target.activeSelf != visible)
+                target.SetActive(visible);
         }
 
         private bool IsSphereOverlapping(Vector3 center, out Collider[] hits)
@@ -196,6 +237,12 @@ namespace EscapeCube
 
                 if (_ball != null)
                     _ball.gameObject.SetActive(false);
+
+                SetGuidanceVisible(false);
+            }
+            else if (_isCapturing)
+            {
+                UpdateIndicators();
             }
 
             Debug.Log(locked ? "Screen Lock" : "Screen Unlock");
