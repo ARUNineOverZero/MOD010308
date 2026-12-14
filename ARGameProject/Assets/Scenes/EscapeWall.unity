@@ -56858,9 +56858,9 @@ MonoBehaviour:
   _objectsToShowOnStart:
   - {fileID: 4957442223132225432}
   _objectsToHideOnStart: []
-  _objectsToShowOnComplete: []
-  _objectsToHideOnComplete:
+  _objectsToShowOnComplete:
   - {fileID: 1570315273}
+  _objectsToHideOnComplete: []
   _startDelay: 0.5
   _moveDistance: 20
   _duration: 20
